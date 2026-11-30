@@ -412,6 +412,142 @@ footer{border-top:1px solid var(--bd)}
 .vcard.loading .pb svg{display:none}
 .vcard.loading .pb::after{content:"";width:34px;height:34px;border-radius:50%;border:3px solid #f1e4c2;border-top-color:var(--gold);animation:spin .8s linear infinite}
 .vcard.loading .snd{opacity:.6}
+
+/* ===== Kulrang (grafit) + metall oltin uslub ===== */
+:root{
+  --bg:#26292f;--bg2:#1f2126;--card:#2c2f36;--card2:#24272d;--line:#3b3f47;
+  --text:#f2f3f5;--mute:#a7acb6;--gold:#e8b04a;--gold2:#f6d27e;
+  --gold-grad:linear-gradient(180deg,#f7d684 0%,#e9b44c 55%,#d79a2e 100%);
+  --gold-soft:rgba(232,176,74,.12);--gold-line:rgba(232,176,74,.38);--bd:rgba(255,255,255,.08);
+  --sh-sm:0 1px 2px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.22);--sh-md:0 2px 4px rgba(0,0,0,.25),0 16px 40px rgba(0,0,0,.35);
+  --ink:#1b1c1f}
+body{background:linear-gradient(180deg,#2b2e35 0%,#24272d 40%,#22252a 100%) fixed;color:var(--text)}
+section.alt{background:rgba(0,0,0,.16)}
+.grad{background:linear-gradient(180deg,#f8dc92 0%,#e8b04a 60%,#d49a33 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{background:var(--gold-soft);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold-line)}
+h1,h2{color:var(--text)}
+.eyebrow,.m-n,.les li i,.tf .tn,.chip span{color:var(--mute)}
+.eyebrow{color:var(--gold)}
+/* topbar */
+.top{background:rgba(31,33,38,.82);border-bottom:1px solid var(--bd)}
+.logo{color:var(--gold2)}
+.top a.mini{background:var(--gold-grad);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 20px -8px rgba(232,176,74,.55)}
+/* pills */
+.neon,.who-pill,.hpill{background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold2)}
+.hp-t{color:var(--gold2)}
+.hp-ic{background:rgba(0,0,0,.25);color:var(--gold2);box-shadow:none}
+.hp-ic::before,.hp-ic::after{border-color:rgba(232,176,74,.6)}
+/* hero + decorative gold silk */
+.hero{position:relative;background:radial-gradient(900px 500px at 85% 0%,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 60%),radial-gradient(600px 400px at 0% 100%,rgba(232,176,74,.06),rgba(232,176,74,0) 70%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 800' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23e8b04a' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23f6d27e' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23d79a2e' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-40 620 C 300 560 520 470 760 520 S 1180 420 1480 250' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M-40 650 C 320 600 560 500 820 560 S 1220 470 1480 300 L1480 380 C 1240 520 1000 600 760 590 S 320 640 -40 700 Z' fill='url(%23g)' opacity='.35'/%3E%3Cpath d='M0 300 C 260 360 420 520 700 560' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.5'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.hero .wrap{position:relative;z-index:1}
+.doc::before,.photo::before{background:radial-gradient(circle,rgba(232,176,74,.22) 0%,rgba(232,176,74,.07) 50%,rgba(232,176,74,0) 70%)}
+.doc img,.photo img{filter:drop-shadow(0 24px 34px rgba(0,0,0,.45))}
+.doc figcaption{background:rgba(36,39,45,.92);border:1px solid var(--gold-line);color:var(--text)}
+.doc figcaption span{color:var(--mute)}
+.chip{background:var(--card2);border:1px solid var(--bd)}
+.chip b{color:var(--gold)}
+.chip span{color:var(--text)}
+/* primary buttons: glossy gold, dark text */
+.btn,.more-btn,.tf.pop .tbtn,.pricebox,.tf .tag{background:var(--gold-grad);color:var(--ink)}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 26px -10px rgba(232,176,74,.55)}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 32px -10px rgba(232,176,74,.7)}
+.b-ic{background:rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.18)}
+.b-ic svg{stroke:var(--ink)}
+.b-line{background:rgba(0,0,0,.2)}
+.b-tx small{color:rgba(27,28,31,.72)}
+.more-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 32px -12px rgba(232,176,74,.55)}
+.more-btn .cnt{background:rgba(0,0,0,.14)}
+.pricebox{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 40px -16px rgba(232,176,74,.6)}
+.pricebox small{color:rgba(27,28,31,.75)}
+/* cards */
+.card,.mod,.vs,.tf,.dark,.faq details{background:var(--card2);border:1px solid var(--bd);box-shadow:var(--sh-sm)}
+.card p,.card li{color:var(--mute)}
+.yes{background:linear-gradient(180deg,rgba(61,200,130,.07),rgba(61,200,130,0)),var(--card2);border-color:rgba(61,200,130,.35)}
+.no{background:var(--card2);border-color:rgba(255,93,93,.25)}
+.yes li::before{color:#4fd193}
+.stat b{color:var(--text)}
+.stat::before{box-shadow:inset 0 0 0 7px rgba(232,176,74,.18),inset 0 0 0 20px var(--gold)}
+.mod[open],.faq details[open]{border-color:var(--gold-line);box-shadow:var(--sh-md)}
+.m-n{color:var(--gold)}
+.m-x{background:rgba(255,255,255,.07)}
+.m-x::before,.m-x::after{background:var(--text)}
+.mod[open] .m-x,.faq details[open] .m-x{background:var(--gold-soft)}
+.les li{border-bottom-color:var(--bd);color:var(--mute)}
+.les li::before{background:var(--gold-soft);color:var(--gold2)}
+.res{background:rgba(61,200,130,.07);border-color:rgba(61,200,130,.25);color:var(--text)}
+.res b{color:#4fd193}
+.vs li{border-bottom-color:var(--bd)}
+.vs li::before{background:var(--gold-soft);color:var(--gold2)}
+.vs li em,.vs .sum em{color:var(--gold2)}
+.vs .sum{background:rgba(232,176,74,.08)}
+.total{background:rgba(232,176,74,.05);border:1.5px dashed var(--gold-line)}
+.offer{background:radial-gradient(500px 240px at 50% 0%,rgba(232,176,74,.1),rgba(232,176,74,0)),var(--card2);border:1px solid var(--gold-line);box-shadow:var(--sh-md)}
+.txt-lg{color:var(--mute)}
+/* tariffs */
+.tf.pop{background:radial-gradient(400px 200px at 50% 0%,rgba(232,176,74,.12),rgba(232,176,74,0)),var(--card);border:1.5px solid var(--gold);box-shadow:0 26px 50px -24px rgba(232,176,74,.35)}
+.tf.vip{border-color:var(--gold-line)}
+.tf.vip h3{color:var(--gold2)}
+.tf li{color:var(--mute)}
+.tbtn{background:#fff;color:var(--ink);border:0}
+.tbtn:hover{background:#f3f3f3;box-shadow:var(--sh-md)}
+.tf.vip .tbtn{color:var(--ink)}
+/* guarantee */
+.stamp{border-color:var(--gold);color:var(--gold2);box-shadow:inset 0 0 0 10px var(--card2),inset 0 0 0 12px var(--gold-line)}
+.stamp i{border-color:var(--gold)}
+.guar p,.why p{color:var(--mute)}
+.gift{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold2)}
+.ps a{color:var(--gold2)}
+.last{background:radial-gradient(700px 300px at 50% 0%,rgba(232,176,74,.1),rgba(232,176,74,0))}
+/* reviews */
+.nav,.rbtn{background:rgba(36,39,45,.95);border:1px solid var(--gold-line);color:var(--gold2)}
+.ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),#3b3f47 0)}
+.more h3{color:var(--text)}
+.rev .circles-h{color:var(--mute)}
+footer{border-top:1px solid var(--bd);color:var(--mute)}
+::selection{background:rgba(232,176,74,.35);color:#fff}
+
+/* ===== Ritm: to'q va och bo'limlar navbatma-navbat; oltin faqat tugma, narx va kalit so'zda ===== */
+section.lt{--text:#1c1d20;--mute:#5f6470;--card:#fff;--card2:#fff;--line:#e7dfcf;--bd:#e9e2d3;
+  --gold:#b5832a;--gold2:#a3741f;--gold-soft:#f6eedb;--gold-line:#e3cf9f;
+  --sh-sm:0 1px 2px rgba(40,30,10,.05),0 6px 18px rgba(40,30,10,.06);--sh-md:0 2px 4px rgba(40,30,10,.05),0 16px 36px rgba(40,30,10,.09);
+  background:#f5f1e8;color:var(--text)}
+section.lt2{background:#fbf9f5}
+.lt h1,.lt h2,.lt h3{color:var(--text)}
+.lt .grad{background:linear-gradient(180deg,#d4a443 0%,#a8781f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lt .m-x{background:#f1eadb}
+.lt .m-x::before,.lt .m-x::after{background:#1c1d20}
+.lt .mod[open] .m-x,.lt .faq details[open] .m-x{background:#ecdcb4}
+.lt .yes{background:#f7fcf9;border-color:rgba(47,158,107,.35)}
+.lt .no{background:#fff;border-color:rgba(220,90,90,.22)}
+.lt .yes li::before{color:#2f9e6b}
+.lt .res{background:#f3faf6;border-color:rgba(47,158,107,.25);color:var(--text)}
+.lt .res b{color:#2f9e6b}
+.lt .hl{background:#f1e2b9;color:#1c1d20;box-shadow:none}
+.lt .les li::before{background:#f1eadb;color:#5f6470}
+.lt .vs li::before{background:#f1eadb;color:#5f6470}
+.lt .photo::before{background:radial-gradient(circle,#ecdcb4 0%,rgba(236,220,180,.4) 50%,rgba(236,220,180,0) 70%)}
+.lt .photo img{filter:drop-shadow(0 22px 30px rgba(40,30,10,.18))}
+.lt .stat b{color:var(--text)}
+/* tariflar och fonda: Premium to'q karta bo'lib ajralib turadi */
+.lt .tbtn{background:#1f2126;color:#fff;border:0}
+.lt .tbtn:hover{background:#2c2f36}
+.lt .tf.pop{--text:#f2f3f5;--mute:#a7acb6;--gold:#e8b04a;--gold2:#f6d27e;--bd:rgba(255,255,255,.08);
+  background:radial-gradient(400px 200px at 50% 0%,rgba(232,176,74,.14),rgba(232,176,74,0)),linear-gradient(180deg,#2c2f36,#22252b);border:1.5px solid #e8b04a;color:var(--text);box-shadow:0 30px 60px -28px rgba(20,15,5,.6)}
+.lt .tf.pop h3,.lt .tf.pop .tp{color:#f2f3f5}
+.lt .tf.pop .tbtn{background:var(--gold-grad);color:#1b1c1f}
+.lt .tf.vip h3{color:#a3741f}
+.lt .tf.vip .tbtn{color:#fff}
+/* oltinni kamaytirish: belgilar va yordamchi elementlar neytral */
+.neon,.who-pill,.hpill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#d9dce2}
+.hp-t{color:#d9dce2}
+.hp-line{background:rgba(255,255,255,.18)}
+.lt .neon,.lt .who-pill{background:#fff;border:1px solid #e3dccd;color:#5f6470;box-shadow:0 1px 2px rgba(40,30,10,.04)}
+.eyebrow,.m-n{color:var(--mute)}
+.chip b{color:var(--text)}
+.nav,.rbtn{border:1px solid rgba(255,255,255,.14);color:#f2f3f5}
+.stat::before{box-shadow:inset 0 0 0 7px rgba(232,176,74,.16),inset 0 0 0 20px var(--gold)}
 </style>
 </head>
 <body>
@@ -428,8 +564,8 @@ footer{border-top:1px solid var(--bd)}
   <div class="wrap grid">
     <div class="txt">
       <span class="hpill"><span class="hp-ic"><svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.6-2.1 3.3-2.9 4.9-.7 1.4-.4 3.8-2.7 3.8a2.6 2.6 0 0 1-2.6-2.6"/><path d="M9.6 10a2.4 2.4 0 0 1 4.8 0c0 1.3-1.2 1.6-1.9 2.5"/></svg></span><i class="hp-line"></i><span class="hp-t">LOR shifokorlar uchun 2 oylik dastur</span></span>
-      <h1><span class="grad">2 oy ichida</span> FESS amaliyotini MSKT tahlilidan boshlab asoratlarsiz bajarishni o'rganing</h1>
-      <p class="lead">Har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy KT tahliligacha bosqichma-bosqich o'tamiz, hatto hali FESS qilmagan bo'lsangiz ham.</p>
+      <h1>FESS operatsiyasini <span class="grad">2 oyda</span> asoratlarsiz bajarishni o'rganing</h1>
+      <p class="lead">MSKT tahlilidan boshlab: har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy KT tahliligacha bosqichma-bosqich o'tamiz, hatto hali FESS qilmagan bo'lsangiz ham.</p>
     </div>
     <div class="extra">
       <div class="chips">
@@ -447,7 +583,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 2. KIMLAR UCHUN -->
-<section class="alt">
+<section class="alt lt">
   <div class="wrap">
     <div class="center">
       <span class="neon">Kimlar uchun</span>
@@ -476,7 +612,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 3. MUALLIF -->
-<section>
+<section class="lt lt2">
   <div class="wrap who-top"><span class="who-pill">Men kimman</span></div>
   <div class="wrap about">
     <figure class="photo"><img src="img/doctor.webp" alt="Dr. Mirkamol Nosirjonov, LOR-jarroh" width="1145" height="1374" loading="lazy"></figure>
@@ -507,7 +643,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 5. DASTUR -->
-<section id="dastur">
+<section class="lt" id="dastur">
   <div class="wrap narrow">
     <div class="center">
       <span class="neon">Kurs dasturi</span>
@@ -623,7 +759,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 6. VALUE STACK -->
-<section class="alt">
+<section class="alt lt lt2">
   <div class="wrap narrow">
     <h2 class="center">Xo'sh, bularning barchasi <span class="grad">qancha turadi?</span></h2>
     <div class="txt-lg" style="margin-top:22px">
@@ -650,7 +786,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 7-8. BONUS: MINI KURS -->
-<section>
+<section class="lt">
   <div class="wrap narrow">
     <div class="center">
       <span class="gift">🎁 Sovg'a</span>
@@ -691,7 +827,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 9. TARIFLAR -->
-<section id="tarif">
+<section class="lt" id="tarif">
   <div class="wrap">
     <div class="center">
       <span class="neon">Tariflar</span>
@@ -761,7 +897,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 11. NEGA CHEGIRMA -->
-<section>
+<section class="lt">
   <div class="wrap">
     <div class="dark why">
       <h2 class="big-h" style="margin-bottom:26px">Nega bunday <span class="grad">chegirma qilayotganimni</span> bilasizmi?</h2>
@@ -791,7 +927,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 13. KAFOLAT x2 -->
-<section>
+<section class="lt">
   <div class="wrap">
     <div class="dark ps">
       <h2>P.S. Unutmang: bugungi barcha investitsiyangiz <span class="grad">21 kun davomida himoyalangan</span></h2>
@@ -801,7 +937,7 @@ footer{border-top:1px solid var(--bd)}
 </section>
 
 <!-- 14. FAQ -->
-<section class="alt">
+<section class="alt lt lt2">
   <div class="wrap narrow">
     <div class="center">
       <span class="neon">FAQ</span>
