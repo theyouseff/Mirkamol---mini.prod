@@ -25,7 +25,7 @@ function buildMessage(l) {
   const lines = ["🆕 <b>Yangi anketa — FESS kursi</b>", ""];
   const row = (label, v) => { if (v) lines.push(`<b>${label}:</b> ${esc(v)}`); };
   row("👤 Ism", l.name);
-  row("📞 Telegram/telefon", l.contact);
+  row("📞 Telefon", l.contact);
   row("💳 Tanlangan tarif", l.tarif);
   lines.push("");
   row("📍 Hudud", l.region);

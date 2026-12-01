@@ -625,6 +625,10 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
 .field textarea{resize:vertical;min-height:110px;line-height:1.5}
 .field input:focus,.field textarea:focus{border-color:#b5832a;box-shadow:0 0 0 4px #f8efd8}
 .hp{position:absolute;left:-9999px;opacity:0}
+.phone{display:flex;align-items:center;border:1.5px solid #e9e2d3;border-radius:14px;overflow:hidden;background:#fff}
+.phone:focus-within{border-color:#b5832a;box-shadow:0 0 0 4px #f8efd8}
+.field .phone em{font-style:normal;padding:14px 0 14px 16px;font-weight:700;white-space:nowrap;color:#1c1d20}
+.field .phone input{border:0;box-shadow:none;border-radius:0;padding-left:10px}
 .ferror{min-height:20px;margin:10px 0 0;color:#d3453f;font-size:14px;font-weight:600}
 .modal__actions{display:flex;gap:12px;margin-top:10px}
 .fbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#f7d684,#e9b44c 55%,#d79a2e);color:#1b1c1f;transition:transform .15s}
@@ -1138,7 +1142,7 @@ body.modal-open{overflow:hidden}
         <h3>Siz bilan qanday bog'lanamiz?</h3>
         <div class="fields">
           <label class="field"><span>Ism va familiyangiz</span><input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Ism Familiya"></label>
-          <label class="field"><span>Telegram username yoki telefon raqamingiz</span><input type="text" name="contact" maxlength="40" placeholder="@username yoki +998 90 123 45 67"></label>
+          <label class="field"><span>Telefon raqamingiz *</span><div class="phone"><em>🇺🇿 +998</em><input type="tel" name="contact" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12" required></div></label>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="fhint fhint--small">Ma'lumotlaringiz faqat siz bilan bog'lanish uchun ishlatiladi.</p>
@@ -1381,8 +1385,9 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     if(n===5&&!val('ready'))return 'Bittasini tanlang';
     if(n===6){
       if(txt('name').length<2)return 'Ism va familiyangizni yozing';
-      var c=txt('contact');
-      if(!(/^@[A-Za-z0-9_]{4,}$/.test(c)||c.replace(/\D/g,'').length>=9))return "@username yoki to'liq telefon raqam yozing";
+      var c=txt('contact').replace(/\D/g,'');
+      if(!c)return "Telefon raqamingizni kiriting";
+      if(c.length!==9||/^(\d)\1{8}$/.test(c))return "Telefon raqamni to'liq kiriting: 90 123 45 67";
     }
     return '';
   }
@@ -1412,11 +1417,11 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     if(i<steps.length-1){next.click();return}
     var m=check(i);if(m){err.textContent=m;return}
     var d={tarif:tarif,region:val('region'),specialty:val('specialty'),experience:val('experience'),pains:pains(),
-      pain_other:other.hidden?'':txt('pain_other'),goal:txt('goal'),ready:val('ready'),name:txt('name'),contact:txt('contact'),website:txt('website')};
+      pain_other:other.hidden?'':txt('pain_other'),goal:txt('goal'),ready:val('ready'),name:txt('name'),contact:'+998'+txt('contact').replace(/\D/g,''),website:txt('website')};
     send.disabled=true;send.textContent='Yuborilmoqda...';
     function done(ok){
       send.disabled=false;send.textContent="Anketani yuborish va menejerga o'tish";
-      var hello="Assalomu alaykum! FESS kursi anketasini to'ldirdim.\nIsm: "+d.name+"\nAloqa: "+d.contact+(tarif?"\nTarif: "+tarif:"");
+      var hello="Assalomu alaykum! FESS kursi anketasini to'ldirdim.\nIsm: "+d.name+"\nTelefon: "+d.contact+(tarif?"\nTarif: "+tarif:"");
       if(!ok)hello+="\nHudud: "+d.region+"\nMutaxassislik: "+d.specialty+"\nTajriba: "+d.experience+"\nQiynayotgani: "+d.pains.concat(d.pain_other||[]).join('; ')+"\nKutuv: "+d.goal+"\nTayyorlik: "+d.ready;
       document.getElementById('mgrBtn').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent(hello);
       document.getElementById('successText').textContent=ok?"Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:":"Anketani yakunlash uchun javoblaringizni menejerimizga Telegramda yuboring:";
@@ -1426,6 +1431,15 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     }
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){done(r.ok)}).catch(function(){done(false)});
+  });
+  // telefon: faqat raqam, 90 123 45 67 ko'rinishida
+  var ph=form.elements.contact;
+  ph.addEventListener('input',function(){
+    var d=ph.value.replace(/\D/g,'');
+    if(d.length>9&&d.indexOf('998')===0)d=d.slice(3);
+    d=d.slice(0,9);
+    ph.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' ');
+    err.textContent='';
   });
   show(0);
 })();
