@@ -548,6 +548,10 @@ section.lt2{background:#fbf9f5}
 .chip b{color:var(--text)}
 .nav,.rbtn{border:1px solid rgba(255,255,255,.14);color:#f2f3f5}
 .stat::before{box-shadow:inset 0 0 0 7px rgba(232,176,74,.16),inset 0 0 0 20px var(--gold)}
+.flags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 30px}
+.flags li{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--text);font-size:14px;font-weight:600}
+.flags svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr;gap:22px 16px}.stat{padding-left:30px}.stat::before{width:18px;height:18px}.flags{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -622,9 +626,19 @@ section.lt2{background:#fbf9f5}
       <p class="sub" style="max-width:none">Kursning har bir bosqichini shaxsan o'zi olib boradi</p>
       <div class="stats">
         <div class="stat"><b>8<i> yil</i></b><span>LOR-jarrohlikda tajriba</span></div>
+        <div class="stat"><b>800<i>+</i></b><span>burun operatsiyalari</span></div>
         <div class="stat"><b>100<i>+</i></b><span>bajarilgan FESS operatsiyalari</span></div>
+        <div class="stat"><b>1 000<i>+</i></b><span>mamnun bemorlar</span></div>
         <div class="stat"><b>300<i>+</i></b><span>o'qitilgan shifokorlar</span></div>
+        <div class="stat"><b>5<i>+</i></b><span>davlatda malaka oshirgan</span></div>
       </div>
+      <ul class="flags">
+          <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="10" height="20" fill="#009246"/><rect x="10" y="0" width="10" height="20" fill="#fff"/><rect x="20" y="0" width="10" height="20" fill="#ce2b37"/></svg>Italiya</li>
+          <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="20" fill="#c8102e"/><rect x="0" y="6.67" width="30" height="6.66" fill="#fff"/></svg>Avstriya</li>
+          <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="10" fill="#fff"/><rect x="0" y="10" width="30" height="10" fill="#008000"/><rect x="0" y="6.67" width="30" height="6.66" fill="#db161b"/><rect x="0" y="0" width="9" height="20" fill="#db161b"/><circle cx="4.5" cy="4" r="1.8" fill="#fff"/></svg>Oman</li>
+          <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="6.67" fill="#00732f"/><rect x="0" y="6.67" width="30" height="6.66" fill="#fff"/><rect x="0" y="13.33" width="30" height="6.67" fill="#000"/><rect x="0" y="0" width="8" height="20" fill="#ff0000"/></svg>Dubay</li>
+          <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="6.67" fill="#fff"/><rect x="0" y="6.67" width="30" height="6.66" fill="#0039a6"/><rect x="0" y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg>Rossiya</li>
+      </ul>
       <a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga yozilish</b></span></a>
     </div>
   </div>
