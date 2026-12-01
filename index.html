@@ -575,6 +575,11 @@ section.lt2{background:#fbf9f5}
 /* katta ekran: surat chaproqqa, matn o'ngroqqa */
 @media(min-width:1100px){.wrap.about{max-width:min(1280px,calc(100vw - 60px));grid-template-columns:1fr 1fr;column-gap:64px}.about .photo img{left:50%}}
 .stat b{font-variant-numeric:tabular-nums}
+.who-top .why-h{color:#0f1115;text-transform:none;text-align:center;font-weight:800;font-size:clamp(22px,4.4vw,46px);line-height:1.2;margin:0;text-wrap:balance}
+/* sarlavha teparoqda, ostidagi blokdan uzoqroq; surat nuri ustiga tushmaydi */
+section:has(.who-top){padding-top:44px}
+section .who-top{position:relative;z-index:2;margin-bottom:76px}
+@media(max-width:800px){section:has(.who-top){padding-top:32px}section .who-top{margin-bottom:44px}}
 </style>
 </head>
 <body>
@@ -640,7 +645,7 @@ section.lt2{background:#fbf9f5}
 
 <!-- 3. MUALLIF -->
 <section class="lt lt2">
-  <div class="wrap who-top"><span class="who-pill">Men kimman</span></div>
+  <div class="wrap who-top"><h2 class="why-h">Nega manga <span class="grad">ishonishingiz kerak?</span></h2></div>
   <div class="wrap about">
     <figure class="photo"><img src="img/doctor.webp" alt="Dr. Mirkamol Nosirjonov, LOR-jarroh" width="1145" height="1374" loading="lazy"></figure>
     <div>
