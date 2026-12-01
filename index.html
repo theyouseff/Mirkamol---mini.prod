@@ -581,6 +581,20 @@ section:has(.who-top){padding-top:44px}
 section .who-top{position:relative;z-index:2;margin-bottom:76px}
 @media(max-width:800px){section:has(.who-top){padding-top:32px}section .who-top{margin-bottom:44px}}
 .tf li .old6{opacity:.6;margin-right:2px;text-decoration-thickness:1.5px}
+/* VIP: yonib turuvchi oltin karta */
+.lt .tf.vip{--text:#231a04;--mute:#4d3d12;--bd:rgba(35,26,4,.16);
+  background:linear-gradient(160deg,#fbe7a8 0%,#efc45c 42%,#d9a032 72%,#f1cd6e 100%);border:1.5px solid #f7dc8c;color:#231a04;
+  box-shadow:0 0 0 1px rgba(232,176,74,.45),0 0 34px rgba(232,176,74,.6),0 0 80px rgba(232,176,74,.35);animation:vipGlow 3s ease-in-out infinite}
+@keyframes vipGlow{0%,100%{box-shadow:0 0 0 1px rgba(232,176,74,.45),0 0 26px rgba(232,176,74,.45),0 0 60px rgba(232,176,74,.25)}50%{box-shadow:0 0 0 1px rgba(232,176,74,.7),0 0 46px rgba(232,176,74,.75),0 0 100px rgba(232,176,74,.45)}}
+@media(prefers-reduced-motion:reduce){.lt .tf.vip{animation:none}}
+.lt .tf.vip h3,.lt .tf.vip .tp{color:#231a04}
+.lt .tf.vip .tp small,.lt .tf.vip .tn,.lt .tf.vip li{color:#4d3d12}
+.lt .tf.vip li b{color:#1b1403}
+.lt .tf.vip li::before{color:#1b1403}
+.lt .tf.vip .tbtn{background:#1f2126;color:#f7d684}
+.lt .tf.vip .tbtn:hover{background:#2c2f36}
+/* VIP ptichkalari Premium bilan bir xil */
+.lt .tf.vip li::before{color:var(--green);font-weight:800;text-shadow:none!important}
 </style>
 </head>
 <body>
@@ -879,7 +893,7 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
       <div class="tf">
         <h3>Standard</h3>
         <div class="tp">4 000 000 <small>so'm</small></div>
-        <div class="tn">Faqat video darslar</div>
+        <div class="tn"><s>24 500 000 so'm</s></div>
         <ul>
           <li><b>7 modul</b>, 21+ amaliy dars</li>
           <li>5 ta check-list (PDF)</li>
@@ -910,13 +924,13 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
       <div class="tf vip">
         <h3>VIP</h3>
         <div class="tp">12 997 000 <small>so'm</small></div>
-        <div class="tn">Shaxsiy mentorlik</div>
+        <div class="tn"><s>24 500 000 so'm</s></div>
         <ul>
           <li>Premium tarifdagi <b>barcha imkoniyatlar</b></li>
-          <li>Mirkamol Nosirjonov bilan <b>1:1 ishlash</b></li>
-          <li>Klinik holatlaringizni shaxsan muhokama qilish</li>
-          <li>Mirkamol Nosirjonov bilan <b>2 marta birga operatsiya</b> qilish imkoniyati</li>
-          <li><b>1 yil davomida</b> shaxsiy yordam: savol va murakkab holatlarda yo'l-yo'riq</li>
+          <li>Mirkamol Nosirjonov bilan <b>individual klinik holatlar tahlili va muhokamasi</b></li>
+          <li>O'zingiz duch kelgan klinik holatlarni shaxsan muhokama qilish <b>(efir yozib olinadi)</b></li>
+          <li>Mirkamol Nosirjonov bilan <b>2 marta operatsiyada ishtirok etish</b> imkoniyati</li>
+          <li><b>1 yil davomida</b> shaxsiy qo'llab-quvvatlash: savollaringiz va murakkab klinik holatlar bo'yicha ustozdan maslahat va yo'l-yo'riq olish</li>
         </ul>
         <a class="tbtn" data-tarif="VIP" href="#">VIP tanlash</a>
       </div>
