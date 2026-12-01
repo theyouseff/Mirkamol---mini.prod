@@ -572,6 +572,9 @@ section.lt2{background:#fbf9f5}
   .flags li{flex-direction:column;gap:6px;padding:9px 2px;border-radius:12px;font-size:11px;justify-content:center}
   .flags svg{width:26px;height:17px}
 }
+/* katta ekran: surat chaproqqa, matn o'ngroqqa */
+@media(min-width:1100px){.wrap.about{max-width:min(1280px,calc(100vw - 60px));grid-template-columns:1fr 1fr;column-gap:64px}.about .photo img{left:50%}}
+.stat b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1169,6 +1172,28 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     sc.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
     gal.addEventListener('reveal',function(){init();setTimeout(upd,50)});
   }
+})();
+
+// Raqamlar: bo'lim ko'ringanda 0 dan o'z qiymatigacha 2.7 soniyada sanaladi
+(function(){
+  var box=document.querySelector('.stats');
+  if(!box||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var items=[].map.call(box.querySelectorAll('.stat b'),function(b){
+    var node=b.firstChild,to=parseInt(node.nodeValue.replace(/\D/g,''),10);
+    node.nodeValue='0';return {node:node,to:to};
+  });
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+  function run(){
+    var D=2700,t0=null;
+    requestAnimationFrame(function step(t){
+      if(t0===null)t0=t;
+      var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,2);
+      items.forEach(function(x){x.node.nodeValue=fmt(Math.round(x.to*e))});
+      if(k<1)requestAnimationFrame(step);
+    });
+  }
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});
+  io.observe(box);
 })();
 </script>
 </body>
