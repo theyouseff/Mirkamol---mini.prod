@@ -552,6 +552,26 @@ section.lt2{background:#fbf9f5}
 .flags li{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--text);font-size:14px;font-weight:600}
 .flags svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
 @media(max-width:800px){.stats{grid-template-columns:1fr 1fr;gap:22px 16px}.stat{padding-left:30px}.stat::before{width:18px;height:18px}.flags{justify-content:flex-start}}
+/* muallif bloki: ism va davlatlar bir qatorda, surat matn balandligiga teng */
+.about h2{font-size:clamp(25px,3.5vw,40px);white-space:nowrap;margin-bottom:0}
+.flags{flex-wrap:nowrap;gap:8px}
+.flags li{gap:6px;padding:7px 11px;font-size:13px;white-space:nowrap}
+.flags svg{width:19px;height:13px}
+.about .photo img,.lt .about .photo img,.lt .photo img{filter:none}   /* soya maska bilan to'rtburchak chegara hosil qilardi */
+@media(min-width:801px){
+  .about{grid-template-columns:.88fr 1.12fr;gap:40px;align-items:stretch}
+  .about .photo{align-self:stretch;min-height:560px}
+  .about .photo img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
+  .about .photo::before{bottom:6%;width:112%}
+}
+@media(max-width:1000px) and (min-width:801px){.about .photo img{height:auto;width:112%}.flags li{padding:6px 7px;font-size:12px;gap:5px}.flags{gap:5px}.flags svg{width:16px;height:11px}}
+@media(max-width:800px){
+  .about h2{font-size:clamp(20px,7vw,36px)}
+  .about .photo{width:100%;max-width:380px;margin:0 auto}
+  .flags{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .flags li{flex-direction:column;gap:6px;padding:9px 2px;border-radius:12px;font-size:11px;justify-content:center}
+  .flags svg{width:26px;height:17px}
+}
 </style>
 </head>
 <body>
@@ -623,7 +643,6 @@ section.lt2{background:#fbf9f5}
     <div>
       <span class="eyebrow">LOR · Endoskopik jarroh</span>
       <h2>Dr. <span class="grad">Mirkamol Nosirjonov</span></h2>
-      <p class="sub" style="max-width:none">Kursning har bir bosqichini shaxsan o'zi olib boradi</p>
       <div class="stats">
         <div class="stat"><b>8<i> yil</i></b><span>LOR-jarrohlikda tajriba</span></div>
         <div class="stat"><b>800<i>+</i></b><span>burun operatsiyalari</span></div>
