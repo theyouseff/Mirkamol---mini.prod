@@ -595,6 +595,53 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
 .lt .tf.vip .tbtn:hover{background:#2c2f36}
 /* VIP ptichkalari Premium bilan bir xil */
 .lt .tf.vip li::before{color:var(--green);font-weight:800;text-shadow:none!important}
+
+/* ===== Anketa (modal) ===== */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.modal.is-open{visibility:visible;opacity:1}
+.modal__overlay{position:absolute;inset:0;background:rgba(12,12,14,.65);backdrop-filter:blur(6px)}
+.modal__box{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;color:#1c1d20;border-radius:28px;padding:38px;box-shadow:0 40px 100px -20px rgba(0,0,0,.6);transform:translateY(20px) scale(.98);transition:transform .35s;text-align:left}
+.modal.is-open .modal__box{transform:none}
+.modal__close{position:absolute;top:18px;right:18px;width:38px;height:38px;border:0;border-radius:50%;background:#f3efe4;color:#1c1d20;font-size:22px;line-height:1;cursor:pointer}
+.progress{height:5px;border-radius:5px;background:#f1ece0;overflow:hidden;margin-right:48px}
+.progress__bar{height:100%;width:14%;background:linear-gradient(90deg,#e8b04a,#b5832a);border-radius:5px;transition:width .4s}
+.modal__step-label{font-size:13px;font-weight:700;color:#8a8f99;margin:12px 0 20px}
+.fstep{display:none;border:0;padding:0;margin:0;min-width:0}
+.fstep.is-active{display:block;animation:rowIn .3s ease}
+.modal h3{color:#1c1d20;font-size:21px;line-height:1.3}
+.fhint{margin-top:4px;font-size:14px;color:#8a8f99}
+.fhint--small{margin-top:12px;font-size:13px}
+.options{display:grid;gap:10px;margin-top:18px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;padding:15px 18px;border-radius:14px;border:1.5px solid #e9e2d3;font-weight:600;font-size:15px;line-height:1.35;transition:.2s}
+.opt:hover span{border-color:#dcc58b}
+.opt input:checked+span{border-color:#b5832a;background:#fbf4e1;color:#7a5412}
+.opt input:focus-visible+span{outline:2px solid #b5832a;outline-offset:2px}
+.fields{display:grid;gap:14px;margin-top:18px}
+.fields[hidden],.success[hidden]{display:none}
+.field span{display:block;font-size:13px;font-weight:700;color:#4b4f58;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #e9e2d3;background:#fff;color:#1c1d20;font:inherit;font-size:16px;outline:0}
+.field textarea{resize:vertical;min-height:110px;line-height:1.5}
+.field input:focus,.field textarea:focus{border-color:#b5832a;box-shadow:0 0 0 4px #f8efd8}
+.hp{position:absolute;left:-9999px;opacity:0}
+.ferror{min-height:20px;margin:10px 0 0;color:#d3453f;font-size:14px;font-weight:600}
+.modal__actions{display:flex;gap:12px;margin-top:10px}
+.fbtn{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:0;border-radius:16px;padding:16px 18px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#f7d684,#e9b44c 55%,#d79a2e);color:#1b1c1f;transition:transform .15s}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn:disabled{opacity:.6;cursor:wait;transform:none}
+.fbtn[hidden]{display:none}
+.fbtn--ghost{flex:0 0 auto;background:#f3efe4;color:#4b4f58}
+.success{display:none;text-align:center}
+.modal.is-done form,.modal.is-done .progress,.modal.is-done .modal__step-label{display:none}
+.modal.is-done .success{display:block}
+.success__icon{width:70px;height:70px;margin:10px auto 16px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#2f9e6b;border:2px solid #2f9e6b}
+.success h3{font-size:28px;text-transform:uppercase}
+.success p{margin:14px 0;color:#5f6470}
+.success .fbtn{display:flex;width:100%}
+.success .fbtn--tg{background:#229ed9;color:#fff}
+body.modal-open{overflow:hidden}
+@media(max-width:520px){.modal{padding:10px}.modal__box{padding:26px 18px;border-radius:22px}.fbtn{padding:14px 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -1008,7 +1055,7 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
       <details><summary>Radiant dasturi kerakmi?<i class="m-x"></i></summary><p>Radiant DICOM Viewer bepul dastur. Uni kompyuteringizga qanday o'rnatish va bemor MSKT sini qanday ochishni darslarda ko'rsatamiz.</p></details>
       <details><summary>Savol-javob qanday o'tadi?<i class="m-x"></i></summary><p>Premium va VIP tariflarida Mirkamol Nosirjonov bilan 2 haftada 1 marta savol-javob bo'ladi. Yopiq chatda hamkasblar bilan klinik holatlarni muhokama qilasiz.</p></details>
       <details><summary>"Asoratsiz FESS" mini kursi qaysi tariflarda bor?<i class="m-x"></i></summary><p>Premium va VIP tariflarida sovg'a sifatida beriladi. Standard tarifga kirmaydi.</p></details>
-      <details><summary>Qanday to'lov qilaman?<i class="m-x"></i></summary><p>Tarif tugmasini bosing, menejerimiz Telegramda to'lov tafsilotlarini yuboradi. To'lovdan so'ng kursga kirish huquqi ochiladi.</p></details>
+      <details><summary>Qanday to'lov qilaman?<i class="m-x"></i></summary><p>Tarif tugmasini bosib, qisqa anketani to'ldiring. Menejerimiz Telegramda to'lov tafsilotlarini yuboradi. To'lovdan so'ng kursga kirish huquqi ochiladi.</p></details>
       <details><summary>Kafolat qanday ishlaydi?<i class="m-x"></i></summary><p>14 kun ichida darslardan natija olmasangiz, @mirkamol_menejer ga yozing. To'lovingiz ortiqcha savollarsiz qaytariladi.</p></details>
     </div>
   </div>
@@ -1024,6 +1071,97 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
   </div>
 </section>
 
+
+
+<!-- ANKETA -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Kursga anketa">
+    <button class="modal__close" type="button" data-close aria-label="Yopish">×</button>
+    <div class="progress"><div class="progress__bar" id="progressBar"></div></div>
+    <p class="modal__step-label" id="stepLabel">1 / 7</p>
+    <form id="leadForm" novalidate>
+      <fieldset class="fstep">
+        <h3>Hozir qayerda istiqomat qilasiz?</h3>
+        <div class="options">
+          <label class="opt"><input type="radio" name="region" value="Toshkent shahri"><span>Toshkent shahri</span></label>
+          <label class="opt"><input type="radio" name="region" value="Toshkent viloyati"><span>Toshkent viloyati</span></label>
+          <label class="opt"><input type="radio" name="region" value="Boshqa viloyat"><span>Boshqa viloyat</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>Hozirgi mutaxassisligingiz</h3>
+        <div class="options">
+          <label class="opt"><input type="radio" name="specialty" value="LOR jarroh"><span>LOR jarroh</span></label>
+          <label class="opt"><input type="radio" name="specialty" value="LOR shifokor (jarrohlik qilmaydi)"><span>LOR shifokor (jarrohlik qilmaydi)</span></label>
+          <label class="opt"><input type="radio" name="specialty" value="LOR rezident / ordinator"><span>LOR rezident / ordinator</span></label>
+          <label class="opt"><input type="radio" name="specialty" value="Boshqa yo'nalish shifokori"><span>Boshqa yo'nalish shifokori</span></label>
+          <label class="opt"><input type="radio" name="specialty" value="Talaba"><span>Talaba</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>FESS bo'yicha tajribangiz</h3>
+        <div class="options">
+          <label class="opt"><input type="radio" name="experience" value="Hali qilmaganman"><span>Hali qilmaganman</span></label>
+          <label class="opt"><input type="radio" name="experience" value="1–10 ta operatsiya"><span>1–10 ta operatsiya</span></label>
+          <label class="opt"><input type="radio" name="experience" value="11–30 ta operatsiya"><span>11–30 ta operatsiya</span></label>
+          <label class="opt"><input type="radio" name="experience" value="31–50 ta operatsiya"><span>31–50 ta operatsiya</span></label>
+          <label class="opt"><input type="radio" name="experience" value="50 tadan ko'p"><span>50 tadan ko'p</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>Operatsiyalarda sizni eng ko'p nima qiynaydi?</h3>
+        <p class="fhint">Bir nechtasini tanlashingiz mumkin</p>
+        <div class="options">
+          <label class="opt"><input type="checkbox" name="pains" value="KT'da xavfli zonalarni va anatomik variantlarni aniq ayta olmayman"><span>KT'da xavfli zonalarni va anatomik variantlarni aniq ayta olmayman</span></label>
+          <label class="opt"><input type="checkbox" name="pains" value="Operatsiyada ko'z va miya ichi asoratlaridan xavotirdaman"><span>Operatsiyada ko'z va miya ichi asoratlaridan xavotirdaman</span></label>
+          <label class="opt"><input type="checkbox" name="pains" value="Murakkab holatlarda ikkilanib, adashib ketaman"><span>Murakkab holatlarda ikkilanib, adashib ketaman</span></label>
+          <label class="opt"><input type="checkbox" name="pains" value="Operatsiyadan keyin qaytalanish yoki bo'sh burun sindromi (empty nose) xavotirga soladi"><span>Operatsiyadan keyin qaytalanish yoki bo'sh burun sindromi (empty nose) xavotirga soladi</span></label>
+          <label class="opt"><input type="checkbox" name="pains" value="Boshqa (o'zingiz yozing)"><span>Boshqa (o'zingiz yozing)</span></label>
+        </div>
+        <div class="fields" id="otherWrap" hidden><label class="field"><span>O'zingiz yozing</span><input type="text" name="pain_other" maxlength="300"></label></div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>Bu kursdan asosiy kutuvingiz va maqsadingiz?</h3>
+        <div class="fields"><label class="field"><span>Javobingiz</span><textarea name="goal" rows="4" maxlength="600" placeholder="Yozib qoldiring…"></textarea></label></div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>Kursni sotib olishga qanchalik tayyorsiz?</h3>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ready" value="Tayyorman, to'lov qilishga hozir tayyorman"><span>Tayyorman, to'lov qilishga hozir tayyorman</span></label>
+          <label class="opt"><input type="radio" name="ready" value="Deyarli tayyorman, menejer bilan bir-ikkita savolni aniqlashtirib olsam bo'ldi"><span>Deyarli tayyorman, menejer bilan bir-ikkita savolni aniqlashtirib olsam bo'ldi</span></label>
+          <label class="opt"><input type="radio" name="ready" value="Hali o'ylayapman, qaror qilishim uchun ma'lumot kerak"><span>Hali o'ylayapman, qaror qilishim uchun ma'lumot kerak</span></label>
+          <label class="opt"><input type="radio" name="ready" value="Hozircha faqat tanishib chiqyapman"><span>Hozircha faqat tanishib chiqyapman</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fstep">
+        <h3>Siz bilan qanday bog'lanamiz?</h3>
+        <div class="fields">
+          <label class="field"><span>Ism va familiyangiz</span><input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Ism Familiya"></label>
+          <label class="field"><span>Telegram username yoki telefon raqamingiz</span><input type="text" name="contact" maxlength="40" placeholder="@username yoki +998 90 123 45 67"></label>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="fhint fhint--small">Ma'lumotlaringiz faqat siz bilan bog'lanish uchun ishlatiladi.</p>
+      </fieldset>
+      <p class="ferror" id="formError" role="alert"></p>
+      <div class="modal__actions">
+        <button type="button" class="fbtn fbtn--ghost" id="prevBtn">← Orqaga</button>
+        <button type="button" class="fbtn" id="nextBtn">Keyingisi →</button>
+        <button type="submit" class="fbtn" id="submitBtn">Anketani yuborish va menejerga o'tish</button>
+      </div>
+    </form>
+    <div class="success" id="success">
+      <div class="success__icon">✓</div>
+      <h3>Oxirgi qadam!</h3>
+      <div id="channelBlock" hidden>
+        <p>Menejer bog'languncha dasturda o'qigan LOR hamkasblaringiz sharhlarini ko'ring:</p>
+        <a class="fbtn" id="channelBtn" target="_blank" rel="noopener">Hamkasblar sharhi: yopiq kanalga o'tish</a>
+      </div>
+      <p id="successText">Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:</p>
+      <a class="fbtn fbtn--tg" id="mgrBtn" target="_blank" rel="noopener">@mirkamol_menejer</a>
+    </div>
+  </div>
+</div>
 
 <footer>© 2026 Dr. Mirkamol Nosirjonov · Barcha huquqlar himoyalangan</footer>
 
@@ -1056,12 +1194,7 @@ var VIDEOS=[                        // video-sharhlar (ikkala sharhlar bo'limida
   'tQ7PT96D2N1s6RtQjGoCCU','9SeZvxbqX6JtYjHTUdaB2Y','oipjP24XjNMsP9DNHWgZSr'
 ];
 
-// Tarif tugmalari -> Telegram (tayyor xabar bilan)
-[].forEach.call(document.querySelectorAll('[data-tarif]'),function(a){
-  var msg="Assalomu alaykum! FESS kursining "+a.getAttribute('data-tarif')+" tarifiga yozilmoqchiman.";
-  a.href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent(msg);
-  a.target='_blank';a.rel='noopener';
-});
+// Tarif tugmalari anketani ochadi (pastda)
 
 
 // Kinescope pleyer API (bir marta yuklanadi)
@@ -1216,6 +1349,85 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
   }
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();run()}},{threshold:.35});
   io.observe(box);
+})();
+
+// ===== Anketa =====
+(function(){
+  var CHANNEL_URL='';        // yopiq "Hamkasblar sharhi" kanali havolasi
+  var ENDPOINT='/api/lead';
+  var modal=document.getElementById('modal'),form=document.getElementById('leadForm');
+  var steps=[].slice.call(form.querySelectorAll('.fstep'));
+  var bar=document.getElementById('progressBar'),label=document.getElementById('stepLabel'),err=document.getElementById('formError');
+  var prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),send=document.getElementById('submitBtn');
+  var other=document.getElementById('otherWrap');
+  var i=0,tarif='',last=null;
+  function val(n){var e=form.querySelector('[name="'+n+'"]:checked');return e?e.value:''}
+  function txt(n){return form.elements[n].value.trim()}
+  function pains(){return [].map.call(form.querySelectorAll('[name="pains"]:checked'),function(e){return e.value})}
+  function show(n){
+    i=n;steps.forEach(function(s,k){s.classList.toggle('is-active',k===n)});
+    bar.style.width=((n+1)/steps.length*100)+'%';label.textContent=(n+1)+' / '+steps.length;
+    prev.hidden=n===0;next.hidden=n===steps.length-1;send.hidden=n!==steps.length-1;err.textContent='';
+  }
+  function check(n){
+    if(n===0&&!val('region'))return 'Bittasini tanlang';
+    if(n===1&&!val('specialty'))return 'Bittasini tanlang';
+    if(n===2&&!val('experience'))return 'Bittasini tanlang';
+    if(n===3){
+      if(!pains().length)return 'Kamida bittasini tanlang';
+      if(!other.hidden&&!txt('pain_other'))return "Boshqa muammoingizni yozing";
+    }
+    if(n===4&&txt('goal').length<3)return 'Javobingizni yozing';
+    if(n===5&&!val('ready'))return 'Bittasini tanlang';
+    if(n===6){
+      if(txt('name').length<2)return 'Ism va familiyangizni yozing';
+      var c=txt('contact');
+      if(!(/^@[A-Za-z0-9_]{4,}$/.test(c)||c.replace(/\D/g,'').length>=9))return "@username yoki to'liq telefon raqam yozing";
+    }
+    return '';
+  }
+  function open(t){
+    tarif=t||'';last=document.activeElement;
+    if(modal.classList.contains('is-done')){form.reset();other.hidden=true;modal.classList.remove('is-done')}
+    show(i&&!modal.classList.contains('is-done')?i:0);
+    modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+  }
+  function close(){
+    modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
+    if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}
+  }
+  [].forEach.call(document.querySelectorAll('[data-tarif]'),function(a){
+    a.addEventListener('click',function(e){e.preventDefault();open(a.getAttribute('data-tarif'))});
+  });
+  modal.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('is-open'))close()});
+  form.addEventListener('change',function(e){
+    err.textContent='';
+    if(e.target.name==='pains'){other.hidden=!pains().some(function(v){return v.indexOf('Boshqa')===0});}
+  });
+  prev.addEventListener('click',function(){show(i-1)});
+  next.addEventListener('click',function(){var m=check(i);if(m){err.textContent=m;return}show(i+1)});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(i<steps.length-1){next.click();return}
+    var m=check(i);if(m){err.textContent=m;return}
+    var d={tarif:tarif,region:val('region'),specialty:val('specialty'),experience:val('experience'),pains:pains(),
+      pain_other:other.hidden?'':txt('pain_other'),goal:txt('goal'),ready:val('ready'),name:txt('name'),contact:txt('contact'),website:txt('website')};
+    send.disabled=true;send.textContent='Yuborilmoqda...';
+    function done(ok){
+      send.disabled=false;send.textContent="Anketani yuborish va menejerga o'tish";
+      var hello="Assalomu alaykum! FESS kursi anketasini to'ldirdim.\nIsm: "+d.name+"\nAloqa: "+d.contact+(tarif?"\nTarif: "+tarif:"");
+      if(!ok)hello+="\nHudud: "+d.region+"\nMutaxassislik: "+d.specialty+"\nTajriba: "+d.experience+"\nQiynayotgani: "+d.pains.concat(d.pain_other||[]).join('; ')+"\nKutuv: "+d.goal+"\nTayyorlik: "+d.ready;
+      document.getElementById('mgrBtn').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent(hello);
+      document.getElementById('successText').textContent=ok?"Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:":"Anketani yakunlash uchun javoblaringizni menejerimizga Telegramda yuboring:";
+      var ch=document.getElementById('channelBlock');
+      if(CHANNEL_URL){document.getElementById('channelBtn').href=CHANNEL_URL;ch.hidden=false}
+      modal.classList.add('is-done');i=0;
+    }
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){done(r.ok)}).catch(function(){done(false)});
+  });
+  show(0);
 })();
 </script>
 </body>
