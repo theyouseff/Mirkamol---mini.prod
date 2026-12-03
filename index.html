@@ -649,6 +649,19 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
 body.modal-open{overflow:hidden}
 @media(max-width:520px){.modal{padding:10px}.modal__box{padding:26px 18px;border-radius:22px}.fbtn{padding:14px 12px;font-size:14px}}
 .more h3 em{font-family:inherit;font-style:normal;font-weight:800;background:linear-gradient(180deg,#f8dc92 0%,#e8b04a 60%,#d49a33 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* maxsus narx muddati */
+.promo{font-size:15px;font-weight:600;line-height:1.3;color:#f2f3f5;text-align:right}.promo b{color:#e2bb5a;font-weight:800;white-space:nowrap}
+.deadline{max-width:720px;margin:18px auto 0;padding:24px 22px 22px;border:1.5px solid rgba(232,176,74,.45);border-radius:22px;background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 22px 44px -22px rgba(20,22,28,.65)}
+.deadline .dl-title{margin:0;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(21px,3.4vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+@media(min-width:801px){.deadline{margin-bottom:64px}.deadline .dl-title{white-space:nowrap;font-size:27px}}
+.dl-title em{font-style:normal;color:#ffd56a;white-space:nowrap}
+.dl-timer{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
+.dl-timer div{flex:1;max-width:96px;padding:11px 4px 9px;border-radius:14px;background:#3a3e46;border:1px solid rgba(255,255,255,.1)}
+.dl-timer b{display:block;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(28px,5vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+.dl-timer small{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#aeb3bd}
+.deadline .dl-note{margin:18px 0 0;font-size:17px;font-weight:600;line-height:1.55;color:#d9dce2}
+.dl-note mark{padding:1px 8px;border-radius:6px;background:#ffd56a;color:#1f2126;font-weight:800;white-space:nowrap}
+@media(max-width:520px){.promo{font-size:13px}}
 </style>
 </head>
 <body>
@@ -656,7 +669,7 @@ body.modal-open{overflow:hidden}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bosh sahifaga qaytish">🩺 Dr. <span class="grad">Mirkamol</span></a>
-    <a class="mini" href="#tarif">Kursga yozilish</a>
+    <span class="promo">Maxsus narxlar <b>7-dekabrgacha</b></span>
   </div>
 </header>
 
@@ -942,6 +955,16 @@ body.modal-open{overflow:hidden}
     <div class="center">
       <span class="neon">Tariflar</span>
       <h2>O'zingizga mos <span class="grad">tarifni tanlang</span></h2>
+      <div class="deadline" data-deadline="2026-12-07T23:59:59+05:00">
+        <p class="dl-title">Maxsus narxlar faqat <em>7-dekabrgacha</em> amal qiladi!</p>
+        <div class="dl-timer" role="timer" aria-label="Maxsus narx tugashiga qolgan vaqt">
+          <div><b data-u="d">00</b><small>kun</small></div>
+          <div><b data-u="h">00</b><small>soat</small></div>
+          <div><b data-u="m">00</b><small>daqiqa</small></div>
+          <div><b data-u="s">00</b><small>soniya</small></div>
+        </div>
+        <p class="dl-note">7-dekabrdan so'ng har bir tarif <mark>1 million so'mga</mark> qimmatlashadi.</p>
+      </div>
     </div>
     <div class="tarifs">
       <div class="tf">
@@ -1445,6 +1468,20 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     err.textContent='';
   });
   show(0);
+})();
+</script>
+<script>
+/* maxsus narx taymeri: muddat tugagach blok yashiriladi */
+(function(){
+  var box=document.querySelector('.deadline');if(!box)return;
+  var end=new Date(box.dataset.deadline).getTime(),t;
+  function tick(){
+    var left=Math.floor((end-Date.now())/1000);
+    if(left<=0){box.hidden=true;clearInterval(t);return}
+    var v={d:left/86400,h:left%86400/3600,m:left%3600/60,s:left%60};
+    for(var k in v){box.querySelector('[data-u="'+k+'"]').textContent=String(Math.floor(v[k])).padStart(2,'0')}
+  }
+  t=setInterval(tick,1000);tick();
 })();
 </script>
 </body>
