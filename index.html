@@ -159,7 +159,6 @@ p+p{margin-top:16px}
 .more+.gal.row2{margin-top:0}
 .gal.row2.show{display:block;animation:rowIn .5s ease}
 @keyframes rowIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-.rev .circles-h{margin-top:46px;font-size:18px;color:var(--mute);font-weight:600}
 @media(max-width:800px){.vhead{display:none}.vids{gap:14px}}
 
 .vcard .vpost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -504,7 +503,6 @@ h1,h2{color:var(--text)}
 .nav,.rbtn{background:rgba(36,39,45,.95);border:1px solid var(--gold-line);color:var(--gold2)}
 .ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),#3b3f47 0)}
 .more h3{color:var(--text)}
-.rev .circles-h{color:var(--mute)}
 footer{border-top:1px solid var(--bd);color:var(--mute)}
 ::selection{background:rgba(232,176,74,.35);color:#fff}
 
@@ -664,6 +662,7 @@ body.modal-open{overflow:hidden}
 @media(max-width:520px){.promo{font-size:13px}}
 section.bonus{padding-top:48px}
 @media(max-width:800px){section.bonus{padding-top:36px}}
+.rev .vids+.gal{margin-top:24px}
 </style>
 </head>
 <body>
@@ -762,7 +761,6 @@ section.bonus{padding-top:48px}
     <h2>Dasturda qatnashgan <span class="grad">hamkasblaringiz nima deydi?</span></h2>
     <div class="vhead"><button class="rbtn" type="button" data-dir="-1" aria-label="Oldingi">←</button><button class="rbtn" type="button" data-dir="1" aria-label="Keyingi">→</button></div>
     <div class="vids" id="vids"></div>
-    <p class="circles-h">Dasturda qatnashgan yana 20+ hamkasblaringiz nima deydi?</p>
     <div class="gal"><button class="nav prev" type="button" aria-label="Oldingi">&#8249;</button><div class="circles" data-videos data-more></div><button class="nav next" type="button" aria-label="Keyingi">&#8250;</button></div>
   </div>
 </section>
