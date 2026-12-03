@@ -552,6 +552,8 @@ section.lt2{background:#fbf9f5}
 .flags li{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--text);font-size:14px;font-weight:600}
 .flags svg{width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
 @media(max-width:800px){.stats{grid-template-columns:1fr 1fr;gap:22px 16px}.stat{padding-left:30px}.stat::before{width:18px;height:18px}.flags{justify-content:flex-start}}
+/* uzun sarlavhalar kompyuterda bir qatorda */
+@media(min-width:801px){.h1l{white-space:nowrap;width:max-content;max-width:none;position:relative;left:50%;transform:translateX(-50%)}}
 /* muallif bloki: ism va davlatlar bir qatorda, surat matn balandligiga teng */
 .about h2{font-size:clamp(25px,3.5vw,40px);white-space:nowrap;margin-bottom:0}
 .flags{flex-wrap:nowrap;gap:8px}
@@ -755,7 +757,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap narrow">
     <div class="center">
       <span class="neon">Kurs dasturi</span>
-      <h2>FESS dasturi ichida <span class="grad">nimalarni qo'lga kiritasiz</span></h2>
+      <h2 class="h1l">FESS dasturi ichida <span class="grad">nimalarni qo'lga kiritasiz</span></h2>
       <p class="sub">Har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy MSKT tahliligacha o'tamiz. Har moduldan keyin aniq natija qoladi.</p>
     </div>
     <div class="chips" style="max-width:620px;margin:28px auto 0">
@@ -869,14 +871,14 @@ body.modal-open{overflow:hidden}
 <!-- 6. VALUE STACK -->
 <section class="alt lt lt2">
   <div class="wrap narrow">
-    <h2 class="center">Xo'sh, bularning barchasi <span class="grad">qancha turadi?</span></h2>
+    <h2 class="center h1l">Xo'sh, bularning barchasi <span class="grad">qancha turadi?</span></h2>
     <div class="txt-lg" style="margin-top:22px">
       <p>Agar ushbu ichki darslarning har birini alohida sotib olmoqchi bo'lganingizda, sizga jami kamida <b style="white-space:nowrap">11 298 000 so'm</b>ga tushardi.</p>
       <p>Bunday materiallarning aksariyati umuman sotilmaydi.</p>
       <p>Sotilgan taqdirda ham, ko'pincha <span class="hl">real operatsiya tajribasiz, faqat nazariy darslar bo'ladi,</span></p>
       <p>asoratlarsiz FESS sirlarini esa faqat sanoqli jarrohlar biladi.</p>
     </div>
-    <h2 class="center" style="margin-top:48px">Agar har bir darsni <span class="grad">alohida sotib olganingizda</span></h2>
+    <h2 class="center h1l" style="margin-top:48px">Agar har bir darsni <span class="grad">alohida sotib olganingizda</span></h2>
     <div class="vs">
       <ol>
         <li><span>Peshona bo'shlig'i: nazariya + Radiant'da MSKT</span><em>1 450 000 so'm</em></li>
