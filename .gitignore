@@ -2,3 +2,8 @@
 .DS_Store
 .vercel
 .env*
+/video/web/*.MOV
+/video/web/*.mov
+/video/web/vh6.mp4
+/video/web/vh7.mp4
+/video/web/vh8.mp4

@@ -3,3 +3,6 @@
 /video/*.MOV
 /video/*.mov
 /video/web/*.mp4
+
+/video/web/*.MOV
+/video/web/*.mov
