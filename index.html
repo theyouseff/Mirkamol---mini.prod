@@ -703,6 +703,10 @@ section.bonus{padding-top:48px}
 .hero .cta-note b{color:#e8b04a;font-weight:800}
 @media(max-width:800px){.hero .cta-note{text-align:center;font-size:14.5px}}
 @media(max-width:600px){.hero .btn{gap:12px;padding-right:18px}.hero .b-ic{width:46px;height:46px}.hero .b-line{height:34px}.hero .b-tx b{white-space:nowrap;font-size:min(18px,calc((100vw - 142px)/15.4))}}
+/* "real natija olasiz": ko'ringanda marker bilan chiziladi */
+.hl.mk{background:linear-gradient(#f1e2b9,#f1e2b9) no-repeat 0 0/0% 100%!important;transition:background-size 1s cubic-bezier(.6,0,.25,1)}
+.hl.mk.on{background-size:100% 100%!important}
+@media(prefers-reduced-motion:reduce){.hl.mk{transition:none}}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -844,7 +848,7 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="center">
       <span class="neon">Kurs dasturi</span>
       <h2 class="h1l">FESS dasturi ichida <span class="grad">nimalarni qo'lga kiritasiz</span></h2>
-      <p class="sub">Har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy MSKT tahliligacha o'tamiz. Har moduldan keyin aniq natija qoladi.</p>
+      <p class="sub">Har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy MSKT tahliligacha o'tamiz. Murakkab terminlarsiz, sodda tilda.</p>
     </div>
     <div class="chips" style="max-width:620px;margin:28px auto 0">
       <div class="chip"><b>7</b><span>o'quv<br>moduli</span></div>
@@ -1098,7 +1102,7 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="dark guar">
       <div>
         <h2>Pulni qaytarish kafolati</h2>
-        <p style="margin-top:16px"><b>Sizda 14 kun bo'ladi.</b> Shu muddatda darslar sifatiga o'zingiz ishonch hosil qilasiz.</p>
+        <p style="margin-top:16px"><b>Sizda 14 kun vaqt bor.</b> Shu muddatda darslar sifatiga o'zingiz ishonch hosil qilasiz.</p>
         <p><b>Kursdan mamnun bo'lasiz</b>, aks holda pulingizni sababini so'ramasdan qaytaraman.</p>
         <p>Agar darslarni ko'rib, topshiriqlarni bajarsangiz-u, va'da qilingan natijani olmasangiz, menejerimga yozing va to'lovingiz qaytariladi.</p>
         <p><b>Ortiqcha savollarsiz.</b></p>
@@ -1116,10 +1120,10 @@ body.has-fdl footer{padding-bottom:170px}
       <div style="max-width:720px;margin:0 auto">
         <p>Sababi oddiy...</p>
         <p>Asoratlarsiz FESS qilish murakkab emasligiga, uni <b>HAR BIR</b> LOR shifokor o'rgana olishiga sizni qanday ishontiraman?</p>
-        <p><em>Eng oson yo'li:</em></p>
+        <p><em>Buni eng oson yo'li:</em></p>
         <p>Qo'lingizga <b>bosqichma-bosqich yo'l xaritasini</b> berish.</p>
         <p>Toki har bir bo'shliqni men qanday ko'rishimni va operatsiyani qanday rejalashtirishimni o'z ko'zingiz bilan ko'rasiz: avval nazariya, keyin darhol Radiant dasturida bemor MSKT si.</p>
-        <p>Va <span class="hl">real natija olasiz.</span></p>
+        <p>Va <span class="hl mk">real natija olasiz.</span></p>
         <p>E'tibor bering: maqsadim bu usul ishlashiga sizni "ishontirish" emas.</p>
         <p>Maqsadim buni amalda ko'rsatib berish.</p>
         <p class="end">Agar hali ham ikkilanayotgan bo'lsangiz, quyida yana bir marta dasturimda o'qigan boshqa hamkasblarimizning fikrlarini qoldiraman.</p>
@@ -1183,7 +1187,7 @@ body.has-fdl footer{padding-bottom:170px}
 <section class="last">
   <div class="wrap narrow">
     <h2>Keyingi FESS operatsiyangizni <span class="grad">ishonch bilan</span> boshlang</h2>
-    <p class="sub" style="margin:14px auto 0">7 modul, 21+ amaliy video dars, 1,5 oylik dastur va 14 kunlik pulni qaytarish kafolati.</p>
+    <p class="sub" style="margin:14px auto 0;text-wrap:balance">1,5 oy ichida kuniga atigi 30 daqiqa ajratib, chet elda o'rganilgan bilim va 100+ FESS tajribasi asosida va 14 kunlik pulni qaytarish kafolati.</p>
     <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Ha, kursga yozilaman</b><small>4 997 000 so'mdan · 14 kun kafolat</small></span></a></div>
     <p class="note">Kurs ta'lim maqsadida tayyorlangan va malakali shifokorlar uchun mo'ljallangan. U klinik tayyorgarlik va ustoz nazoratini almashtirmaydi.</p>
   </div>
@@ -1671,6 +1675,17 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     },{threshold:1,rootMargin:'0px 0px -8% 0px'});
     io.observe(tp);
   });
+})();
+
+/* marker: ibora ekranda to'liq ko'ringanda bir marta chiziladi */
+(function(){
+  var m=document.querySelector('.hl.mk');if(!m)return;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){m.classList.add('on');return}
+  var io=new IntersectionObserver(function(e){
+    if(!e[0].isIntersecting)return;io.disconnect();
+    setTimeout(function(){m.classList.add('on')},250);
+  },{threshold:1,rootMargin:'0px 0px -15% 0px'});
+  io.observe(m);
 })();
 </script>
 </body>
