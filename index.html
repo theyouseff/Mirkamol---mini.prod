@@ -693,7 +693,11 @@ section.bonus{padding-top:48px}
 .fdl.on{visibility:visible;opacity:1;transform:none}
 .fdl p{margin:0 26px 10px 2px;font-family:Manrope,Inter,system-ui,sans-serif;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:#fff;text-align:left}
 .fdl p em{font-style:normal;color:#ffd56a}
-.fdl p{white-space:nowrap}
+.fdl p{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:9px;margin-left:24px!important;margin-right:24px!important}
+.fdl-ic{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(232,176,74,.45);background:rgba(232,176,74,.1);color:#e8b04a}
+.fdl-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fdl-ic .f{fill:currentColor;stroke:none}
+@media(max-width:600px){.fdl{width:236px!important}.fdl p{gap:7px;margin-left:20px!important;margin-right:20px!important}.fdl-ic{width:24px;height:24px}.fdl-ic svg{width:13px;height:13px}}
 .fdl-t{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
 .fdl-t b{display:block;padding:7px 0;border-radius:9px;background:#3b3e46;border:1px solid rgba(255,255,255,.1);font-family:Manrope,Inter,system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
 .fdl-t small{display:block;margin-top:4px;font-size:11px;line-height:1.2;color:#a7acb6}
@@ -1265,7 +1269,7 @@ body.has-fdl footer{padding-bottom:170px}
 
 <div class="fdl" role="timer" aria-label="Narx oshishiga qolgan vaqt">
   <button class="fdl-x" type="button" aria-label="Taymerni yopish">×</button>
-  <p><em>Dastur</em> narx oshishiga</p>
+  <p><i class="fdl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="8" y="13" width="3" height="3" rx=".6" class="f"/></svg></i><span><em>Dastur</em> narx oshishiga</span></p>
   <div class="fdl-t">
     <div><b data-u="d">00</b><small>kun</small></div>
     <div><b data-u="h">00</b><small>soat</small></div>
