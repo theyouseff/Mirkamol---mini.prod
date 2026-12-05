@@ -677,6 +677,19 @@ section.bonus{padding-top:48px}
 .tf.pre .tp-save{opacity:0;transform:translateY(8px)}
 .tf.go .tp{transform-origin:0 50%;animation:tpIn .7s cubic-bezier(.2,.9,.3,1.35) .2s both}
 @keyframes tpIn{from{opacity:0;transform:translateY(18px) scale(.6)}to{opacity:1;transform:none}}
+/* YouTube'dagi ikkita katta sharh */
+.yts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;text-align:left}
+.ytc{display:flex;flex-direction:column;padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 22px 44px -26px rgba(0,0,0,.7)}
+.ytc h3{flex:1;margin:2px 4px 14px;font-size:18px;line-height:1.35;font-weight:800;color:#f2f3f5}
+.ytc-v{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.ytc-v button,.ytc-v img,.ytc-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytc-v button{padding:0;background:none;cursor:pointer}
+.ytc-v img{object-fit:cover;transition:transform .35s}
+.ytc-v button:hover img{transform:scale(1.03)}
+.ytc-v i{position:absolute;top:50%;left:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ytc-v i::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #b8862b}
+.yts+.gal{margin-top:34px}
+@media(max-width:800px){.yts{grid-template-columns:1fr;gap:14px;margin-top:22px}.ytc h3{font-size:16px}.yts+.gal{margin-top:28px}}
 </style>
 </head>
 <body>
@@ -1070,6 +1083,16 @@ section.bonus{padding-top:48px}
   <div class="wrap center">
     <span class="neon">Sharhlar</span>
     <h2>Hamkasblarim <span class="grad">nima deydi?</span></h2>
+    <div class="yts">
+      <article class="ytc">
+        <h3>Ilm oldim va bu hayotimni o'zgartirdi</h3>
+        <div class="ytc-v"><button type="button" data-yt="Wm7HGYe9ly4" aria-label="Videoni ko'rish: Ilm oldim va bu hayotimni o'zgartirdi"><img src="https://i.ytimg.com/vi/Wm7HGYe9ly4/maxresdefault.jpg" alt="" loading="lazy"><i></i></button></div>
+      </article>
+      <article class="ytc">
+        <h3>Ko'p shifokorlar qiladigan xatoni qaytarmang</h3>
+        <div class="ytc-v"><button type="button" data-yt="fdZ4QPcgxE0" aria-label="Videoni ko'rish: Ko'p shifokorlar qiladigan xatoni qaytarmang"><img src="https://i.ytimg.com/vi/fdZ4QPcgxE0/maxresdefault.jpg" alt="" loading="lazy"><i></i></button></div>
+      </article>
+    </div>
     <div class="gal"><button class="nav prev" type="button" aria-label="Oldingi">&#8249;</button><div class="circles" data-videos></div><button class="nav next" type="button" aria-label="Keyingi">&#8250;</button></div>
     <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Men ham yozilaman</b><small>Bor-yo'g'i 50 ta joy</small></span></a></div>
   </div>
@@ -1256,7 +1279,20 @@ var KP=(function(){var api=null,q=[];return function(cb){
   s.onload=function(){api=window.Kinescope.IframePlayer;q.forEach(function(f){f(api)})};document.head.appendChild(s);
 }})();
 var ACTIVE=null;                     // hozir ijro bo'layotgan pleyer (bittasi)
-function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p}
+// YouTube sharhlari: bosilguncha faqat muqova turadi; boshqa video boshlansa yopiladi
+var YT=null;                         // ochiq YouTube pleyeri: [iframe, muqova tugmasi]
+function stopYT(){if(YT){YT[0].replaceWith(YT[1]);YT=null}}
+[].forEach.call(document.querySelectorAll('[data-yt]'),function(b){
+  b.addEventListener('click',function(){
+    stopYT();if(ACTIVE){try{ACTIVE.pause()}catch(e){}ACTIVE=null}
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';
+    f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    b.replaceWith(f);YT=[f,b];
+  });
+});
+function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p}
 
 // Vertikal video-sharhlar: poster turadi, bosilganda Kinescope pleyeri ovoz bilan ochiladi
 (function(){
@@ -1368,7 +1404,7 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
         if(!r.p){r.want=true;r.el.classList.add('loading');loadApi(function(){initKp(r,true)});return}
         if(r.el.classList.contains('playing')){try{r.p.pause()}catch(e){}return}
         if(!r.local&&!r.el.classList.contains('started'))r.el.classList.add('loading');
-        pauseOthers(r);if(!r.local)kpOnly(r.p);else if(ACTIVE){try{ACTIVE.pause()}catch(e){}ACTIVE=null}
+        pauseOthers(r);stopYT();if(!r.local)kpOnly(r.p);else if(ACTIVE){try{ACTIVE.pause()}catch(e){}ACTIVE=null}
         try{var x=r.p.play();if(x&&x.catch)x.catch(function(){})}catch(e){}
       });
     });
