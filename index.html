@@ -1612,15 +1612,19 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
   if(!tick())return;
   t=setInterval(tick,1000);
 
-  /* suzuvchi taymer: tariflarga yetganda chiqadi va tepaga qaytilsa ham qoladi; bosilsa tariflarga olib boradi */
+  /* suzuvchi taymer: 14 kunlik kafolatdan pastga tushilganda chiqadi; narx bo'limi ko'rinib turganda yashirinadi */
   if(fl){
-    var list=document.querySelector('.tarifs');
+    var list=document.querySelector('.tarifs'),sec=document.getElementById('tarif');
+    var stamp=document.querySelector('.guar')||list,seen=false;
     var show=function(){
-      if(list.getBoundingClientRect().top>innerHeight*.55)return;
-      removeEventListener('scroll',show);
-      if(fl){fl.classList.add('on');document.body.classList.add('has-fdl')}
+      if(!fl)return;
+      var vh=innerHeight;
+      if(!seen&&stamp.getBoundingClientRect().bottom<vh*.5)seen=true;
+      var r=sec.getBoundingClientRect(),inPrice=r.top<vh*.8&&r.bottom>vh*.2;
+      var on=seen&&!inPrice;
+      fl.classList.toggle('on',on);document.body.classList.toggle('has-fdl',seen);
     };
-    addEventListener('scroll',show,{passive:true});show();
+    addEventListener('scroll',show,{passive:true});addEventListener('resize',show);show();
     fl.addEventListener('click',function(e){
       if(e.target.closest('.fdl-x')){fl.remove();fl=null;document.body.classList.remove('has-fdl');return}
       list.scrollIntoView({behavior:'smooth',block:'start'});
