@@ -668,7 +668,7 @@ section.bonus{padding-top:48px}
 .tp-was::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;border-radius:3px;background:#e5484d;transform:rotate(-4deg) scaleX(1);transform-origin:0 50%;transition:transform .45s ease-out}
 .tf .tp-was+.tp{margin-top:2px}
 .tp-was small{font-size:.66em;font-weight:700}
-.tp-save{align-self:flex-start;margin-top:12px;padding:6px 13px;border-radius:99px;background:#1f9d5b;color:#fff;font-size:13px;font-weight:800;line-height:1.3;transition:opacity .4s .35s,transform .4s .35s}
+.tp-save{align-self:flex-start;margin-top:12px;padding:7px 13px;border-radius:99px;background:#fdecec;border:1px solid #f3c4c6;color:#a3151c;font-size:13px;font-weight:700;line-height:1.35;transition:opacity .4s .35s,transform .4s .35s}.tp-save b,.lt .tf .tp-save b{color:inherit;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tf.pre .tp-was{color:var(--text);transform:translateY(var(--dy)) scale(var(--sc))}
 .lt .tf.vip.pre .tp-was{color:#231a04}
 .tf.pre .tp-was::after{transform:rotate(-4deg) scaleX(0)}
@@ -1512,11 +1512,15 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     if(offer.length>1){offer[0].textContent=Math.round((FULL-now)/FULL*100)+'%';offer[1].textContent=num(FULL-now)+" so'mlik"}
     [].forEach.call(document.querySelectorAll('.b-tx small'),function(e){e.textContent=e.textContent.replace('4 997 000',num(now))});
   }
+  var rest='';
+  function pad(n){return String(n).padStart(2,'0')}
   function tick(){
     var left=Math.ceil((end-Date.now())/1000);
     if(left<=0){clearInterval(t);expire();return false}
     var v={d:left/86400,h:left%86400/3600,m:left%3600/60,s:left%60};
-    for(var k in v){box.querySelector('[data-u="'+k+'"]').textContent=String(Math.floor(v[k])).padStart(2,'0')}
+    for(var k in v){v[k]=Math.floor(v[k]);box.querySelector('[data-u="'+k+'"]').textContent=pad(v[k])}
+    rest=(v.d?v.d+' kun ':'')+pad(v.h)+':'+pad(v.m)+':'+pad(v.s);
+    [].forEach.call(document.querySelectorAll('.tp-save b'),function(e){e.textContent=rest});
     return true
   }
   if(!tick())return;
@@ -1527,7 +1531,7 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     var tp=c.querySelector('.tp'),was=document.createElement('div'),save=document.createElement('div');
     was.className='tp-was';was.innerHTML=price(base[i]+UP);
     was.setAttribute('aria-label',"Muddatdan keyingi narx: "+num(base[i]+UP)+" so'm");
-    save.className='tp-save';save.textContent="Hozir "+num(UP)+" so'm arzon";
+    save.className='tp-save';save.innerHTML="⏳&nbsp; Narx oshishiga <b>"+rest+"</b>";
     tp.parentNode.insertBefore(was,tp);
     var tn=c.querySelector('.tn');tn.parentNode.insertBefore(save,tn.nextSibling);
     if(!animate)return;
