@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asoratsiz FESS — Dr. Mirkamol Nosirjonov</title>
-<meta name="description" content="LOR shifokorlar uchun 2 oylik FESS dasturi: 7 modul, 21+ amaliy video dars, MSKT tahlili va asoratlarsiz endoskopik sinus jarrohligi.">
+<meta name="description" content="LOR shifokorlar uchun 1,5 oylik FESS dasturi: 7 modul, 21+ amaliy video dars, MSKT tahlili va asoratlarsiz endoskopik sinus jarrohligi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -679,6 +679,9 @@ section.bonus{padding-top:48px}
 .tf.pre .tp{opacity:0}
 .tf.go .tp{transform-origin:0 50%;animation:tpIn .7s cubic-bezier(.2,.9,.3,1.35) .2s both}
 @keyframes tpIn{from{opacity:0;transform:translateY(18px) scale(.6)}to{opacity:1;transform:none}}
+/* bosh sarlavha uzunroq: tugma birinchi ekranda qolsin */
+@media(min-width:801px){h1{font-size:clamp(32px,3.5vw,43px)}}
+.hp-t{text-wrap:balance}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -721,15 +724,15 @@ body.has-fdl footer{padding-bottom:170px}
 <section class="hero" id="top">
   <div class="wrap grid">
     <div class="txt">
-      <span class="hpill"><span class="hp-ic"><svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.6-2.1 3.3-2.9 4.9-.7 1.4-.4 3.8-2.7 3.8a2.6 2.6 0 0 1-2.6-2.6"/><path d="M9.6 10a2.4 2.4 0 0 1 4.8 0c0 1.3-1.2 1.6-1.9 2.5"/></svg></span><i class="hp-line"></i><span class="hp-t">LOR shifokorlar uchun 2 oylik dastur</span></span>
-      <h1>FESS operatsiyasini <span class="grad">2 oyda</span> asoratlarsiz bajarishni o'rganing</h1>
+      <span class="hpill"><span class="hp-ic"><svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.6-2.1 3.3-2.9 4.9-.7 1.4-.4 3.8-2.7 3.8a2.6 2.6 0 0 1-2.6-2.6"/><path d="M9.6 10a2.4 2.4 0 0 1 4.8 0c0 1.3-1.2 1.6-1.9 2.5"/></svg></span><i class="hp-line"></i><span class="hp-t">Chet elga bormasdan, chet el darajasidagi FESS</span></span>
+      <h1><span class="grad">1,5 oy ichida</span> FESS operatsiyasini xavfsiz, bemorda hech qanday asorat qoldirmasdan bajarishni o'rganing</h1>
       <p class="lead">MSKT tahlilidan boshlab: har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy KT tahliligacha bosqichma-bosqich o'tamiz, hatto hali FESS qilmagan bo'lsangiz ham.</p>
     </div>
     <div class="extra">
       <div class="chips">
         <div class="chip"><b>7</b><span>o'quv<br>moduli</span></div>
         <div class="chip"><b>21+</b><span>amaliy<br>video dars</span></div>
-        <div class="chip"><b>2</b><span>oylik<br>dastur</span></div>
+        <div class="chip"><b>1,5</b><span>oylik<br>dastur</span></div>
       </div>
       <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga chegirma bilan yozilish</b><small>Bor-yo'g'i 50 ta joy</small></span></a></div>
     </div>
@@ -819,7 +822,7 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="chips" style="max-width:620px;margin:28px auto 0">
       <div class="chip"><b>7</b><span>o'quv<br>moduli</span></div>
       <div class="chip"><b>21+</b><span>amaliy<br>video dars</span></div>
-      <div class="chip"><b>2</b><span>oylik<br>dastur</span></div>
+      <div class="chip"><b>1,5</b><span>oylik<br>dastur</span></div>
     </div>
 
     <div class="mods">
@@ -1136,7 +1139,7 @@ body.has-fdl footer{padding-bottom:170px}
     </div>
     <div class="faq">
       <details><summary>Hali birorta ham FESS qilmaganman. Kurs menga mos keladimi?<i class="m-x"></i></summary><p>Ha. Dastur anatomiya va nazariyadan boshlanadi, keyin har bir bo'shliqni Radiant dasturida bemor MSKT si misolida ko'rasiz. Birinchi operatsiyaga tayyorgarlik aynan shu bilimdan boshlanadi.</p></details>
-      <details><summary>Darslar qanday formatda o'tadi?<i class="m-x"></i></summary><p>Yozib olingan video darslar shaxsiy kabinetda ochiladi. Ularni telefon yoki kompyuterdan, o'zingizga qulay vaqtda ko'rasiz. Dastur 2 oyga mo'ljallangan.</p></details>
+      <details><summary>Darslar qanday formatda o'tadi?<i class="m-x"></i></summary><p>Yozib olingan video darslar shaxsiy kabinetda ochiladi. Ularni telefon yoki kompyuterdan, o'zingizga qulay vaqtda ko'rasiz. Dastur 1,5 oyga mo'ljallangan.</p></details>
       <details><summary>Kursga kirish huquqi qancha muddat amal qiladi?<i class="m-x"></i></summary><p>Standard tarifda 6 oy, Premium va VIP tariflarida umrbod.</p></details>
       <details><summary>Radiant dasturi kerakmi?<i class="m-x"></i></summary><p>Radiant DICOM Viewer bepul dastur. Uni kompyuteringizga qanday o'rnatish va bemor MSKT sini qanday ochishni darslarda ko'rsatamiz.</p></details>
       <details><summary>Savol-javob qanday o'tadi?<i class="m-x"></i></summary><p>Premium va VIP tariflarida Mirkamol Nosirjonov bilan 2 haftada 1 marta savol-javob bo'ladi. Yopiq chatda hamkasblar bilan klinik holatlarni muhokama qilasiz.</p></details>
@@ -1152,7 +1155,7 @@ body.has-fdl footer{padding-bottom:170px}
 <section class="last">
   <div class="wrap narrow">
     <h2>Keyingi FESS operatsiyangizni <span class="grad">ishonch bilan</span> boshlang</h2>
-    <p class="sub" style="margin:14px auto 0">7 modul, 21+ amaliy video dars, 2 oylik dastur va 14 kunlik pulni qaytarish kafolati.</p>
+    <p class="sub" style="margin:14px auto 0">7 modul, 21+ amaliy video dars, 1,5 oylik dastur va 14 kunlik pulni qaytarish kafolati.</p>
     <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Ha, kursga yozilaman</b><small>4 997 000 so'mdan · 14 kun kafolat</small></span></a></div>
     <p class="note">Kurs ta'lim maqsadida tayyorlangan va malakali shifokorlar uchun mo'ljallangan. U klinik tayyorgarlik va ustoz nazoratini almashtirmaydi.</p>
   </div>
