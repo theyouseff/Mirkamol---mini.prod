@@ -679,6 +679,11 @@ section.bonus{padding-top:48px}
 /* bosh sarlavha uzunroq: tugma birinchi ekranda qolsin */
 @media(min-width:801px){h1{font-size:clamp(32px,3.5vw,43px)}}
 .hp-t{text-wrap:balance}
+/* bosh matndagi urg'u: kulrang ichida oq yog'du */
+.hero p.lead .wg{font-weight:800;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.75),0 0 16px rgba(255,255,255,.55),0 0 30px rgba(255,255,255,.35)!important}
+.hero p.lead .wg:last-child{display:block;margin-top:4px;text-wrap:balance}
+@media(min-width:801px){.hero p.lead{font-size:16.5px;line-height:1.55;margin-top:16px}}
+@media(max-width:800px){.hero p.lead{font-size:16.5px;line-height:1.6;margin-top:16px}}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -723,7 +728,7 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="txt">
       <span class="hpill"><span class="hp-ic"><svg viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.6-2.1 3.3-2.9 4.9-.7 1.4-.4 3.8-2.7 3.8a2.6 2.6 0 0 1-2.6-2.6"/><path d="M9.6 10a2.4 2.4 0 0 1 4.8 0c0 1.3-1.2 1.6-1.9 2.5"/></svg></span><i class="hp-line"></i><span class="hp-t">Chet elga bormasdan, chet el darajasidagi FESS</span></span>
       <h1><span class="grad">1,5 oy ichida</span> FESS operatsiyasini xavfsiz, bemorda hech qanday asorat qoldirmasdan bajarishni o'rganing</h1>
-      <p class="lead">MSKT tahlilidan boshlab: har bir bo'shliqni nazariyadan Radiant dasturidagi amaliy KT tahliligacha bosqichma-bosqich o'tamiz, hatto hali FESS qilmagan bo'lsangiz ham.</p>
+      <p class="lead">Kuniga <b class="wg">30 daqiqa</b> ajratib, <b class="wg">chet elda</b> o'rganilgan bilim va <b class="wg">100+ FESS</b> tajribasi asosida nazariyadan amaliy KT tahliligacha bosqichma-bosqich, hech qanday murakkab terminlarsiz, sodda tilda o'rganasiz. Hatto hali FESS qilmagan bo'lsangiz ham, <b class="wg">YOKI PULINGIZNI QAYTARIB BERAMAN!</b></p>
     </div>
     <div class="extra">
       <div class="chips">
