@@ -663,6 +663,20 @@ body.modal-open{overflow:hidden}
 section.bonus{padding-top:48px}
 @media(max-width:800px){section.bonus{padding-top:36px}}
 .rev .vids+.gal{margin-top:24px}
+/* tarif narxi: ertangi narx chizib tashlanadi, bugungisi chiqadi */
+.tp-was{display:inline-block;align-self:flex-start;position:relative;margin-top:14px;font-family:Manrope,Inter,system-ui,sans-serif;font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.025em;white-space:nowrap;color:var(--mute);transform-origin:0 50%;transition:transform .55s cubic-bezier(.6,0,.2,1),color .55s}
+.tp-was::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;border-radius:3px;background:#e5484d;transform:rotate(-4deg) scaleX(1);transform-origin:0 50%;transition:transform .45s ease-out}
+.tf .tp-was+.tp{margin-top:2px}
+.tp-was small{font-size:.66em;font-weight:700}
+.tp-save{align-self:flex-start;margin-top:12px;padding:6px 13px;border-radius:99px;background:#1f9d5b;color:#fff;font-size:13px;font-weight:800;line-height:1.3;transition:opacity .4s .35s,transform .4s .35s}
+.tf.pre .tp-was{color:var(--text);transform:translateY(var(--dy)) scale(var(--sc))}
+.lt .tf.vip.pre .tp-was{color:#231a04}
+.tf.pre .tp-was::after{transform:rotate(-4deg) scaleX(0)}
+.tf.pre.cut .tp-was::after{transform:rotate(-4deg) scaleX(1)}
+.tf.pre .tp{opacity:0}
+.tf.pre .tp-save{opacity:0;transform:translateY(8px)}
+.tf.go .tp{transform-origin:0 50%;animation:tpIn .7s cubic-bezier(.2,.9,.3,1.35) .2s both}
+@keyframes tpIn{from{opacity:0;transform:translateY(18px) scale(.6)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -954,7 +968,7 @@ section.bonus{padding-top:48px}
     <div class="center">
       <span class="neon">Tariflar</span>
       <h2>O'zingizga mos <span class="grad">tarifni tanlang</span></h2>
-      <div class="deadline" data-deadline="2026-12-08T23:59:59+05:00">
+      <div class="deadline" data-deadline="2026-12-09T00:00:00+05:00">
         <p class="dl-title">Maxsus narxlar faqat <em>8-dekabrgacha</em> amal qiladi!</p>
         <div class="dl-timer" role="timer" aria-label="Maxsus narx tugashiga qolgan vaqt">
           <div><b data-u="d">00</b><small>kun</small></div>
@@ -1474,17 +1488,64 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
 })();
 </script>
 <script>
-/* maxsus narx taymeri: muddat tugagach blok yashiriladi */
+/* maxsus narx: taymer, tarif narxi animatsiyasi va muddatdan keyin avtomatik qimmatlashish */
 (function(){
   var box=document.querySelector('.deadline');if(!box)return;
   var end=new Date(box.dataset.deadline).getTime(),t;
+  var UP=1000000,FULL=13398000;
+  var cards=[].slice.call(document.querySelectorAll('.tarifs .tf'));
+  function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function price(n){return num(n)+" <small>so'm</small>"}
+  var base=cards.map(function(c){return parseInt(c.querySelector('.tp').textContent.replace(/\D/g,''),10)});
+  function expire(){
+    box.hidden=true;
+    var promo=document.querySelector('.promo');if(promo)promo.hidden=true;
+    cards.forEach(function(c,i){
+      c.classList.remove('pre','cut','go');
+      [].forEach.call(c.querySelectorAll('.tp-was,.tp-save'),function(e){e.remove()});
+      c.querySelector('.tp').innerHTML=price(base[i]+UP);
+    });
+    /* sahifaning boshqa joylaridagi Premium narxi */
+    var now=4997000+UP;
+    var pb=document.querySelector('.pricebox');if(pb)pb.innerHTML=price(now);
+    var offer=document.querySelectorAll('.offer .txt-lg b');
+    if(offer.length>1){offer[0].textContent=Math.round((FULL-now)/FULL*100)+'%';offer[1].textContent=num(FULL-now)+" so'mlik"}
+    [].forEach.call(document.querySelectorAll('.b-tx small'),function(e){e.textContent=e.textContent.replace('4 997 000',num(now))});
+  }
   function tick(){
-    var left=Math.floor((end-Date.now())/1000);
-    if(left<=0){box.hidden=true;clearInterval(t);return}
+    var left=Math.ceil((end-Date.now())/1000);
+    if(left<=0){clearInterval(t);expire();return false}
     var v={d:left/86400,h:left%86400/3600,m:left%3600/60,s:left%60};
     for(var k in v){box.querySelector('[data-u="'+k+'"]').textContent=String(Math.floor(v[k])).padStart(2,'0')}
+    return true
   }
-  t=setInterval(tick,1000);tick();
+  if(!tick())return;
+  t=setInterval(tick,1000);
+
+  var animate='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  cards.forEach(function(c,i){
+    var tp=c.querySelector('.tp'),was=document.createElement('div'),save=document.createElement('div');
+    was.className='tp-was';was.innerHTML=price(base[i]+UP);
+    was.setAttribute('aria-label',"Muddatdan keyingi narx: "+num(base[i]+UP)+" so'm");
+    save.className='tp-save';save.textContent="Hozir "+num(UP)+" so'm arzon";
+    tp.parentNode.insertBefore(was,tp);
+    var tn=c.querySelector('.tn');tn.parentNode.insertBefore(save,tn.nextSibling);
+    if(!animate)return;
+    /* boshlang'ich holat: qimmat narx katta bo'lib asosiy narx o'rnida turadi */
+    function place(){
+      c.style.setProperty('--sc',parseFloat(getComputedStyle(tp).fontSize)/19);
+      c.style.setProperty('--dy',(tp.offsetTop+tp.offsetHeight/2-was.offsetTop-was.offsetHeight/2)+'px');
+    }
+    place();c.classList.add('pre');
+    var io=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting)return;io.disconnect();
+      var wait=innerWidth>900?i*250:0;
+      place();
+      setTimeout(function(){c.classList.add('cut')},800+wait);
+      setTimeout(function(){if(c.classList.contains('pre')){c.classList.add('go');c.classList.remove('pre','cut')}},1600+wait);
+    },{threshold:1,rootMargin:'0px 0px -8% 0px'});
+    io.observe(tp);
+  });
 })();
 </script>
 </body>
