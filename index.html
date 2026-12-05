@@ -651,7 +651,11 @@ body.modal-open{overflow:hidden}
 .promo{font-size:15px;font-weight:600;line-height:1.3;color:#f2f3f5;text-align:right}.promo b{color:#e2bb5a;font-weight:800;white-space:nowrap}
 .deadline{max-width:720px;margin:18px auto 0;padding:24px 22px 22px;border:1.5px solid rgba(232,176,74,.45);border-radius:22px;background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 22px 44px -22px rgba(20,22,28,.65)}
 .deadline .dl-title{margin:0;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(21px,3.4vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.02em;color:#fff;text-wrap:balance}
-@media(min-width:801px){.deadline{margin-bottom:64px}.deadline .dl-title{white-space:nowrap;font-size:27px}}
+@media(min-width:801px){.deadline .dl-title{white-space:nowrap;font-size:27px}}
+.split{max-width:720px;margin:14px auto 0;padding:15px 20px;border:1px solid var(--gold-line);border-radius:16px;background:#fff;box-shadow:var(--sh-sm);font-size:15px;line-height:1.5;color:var(--mute);text-wrap:balance}
+.split b{display:block;font-size:17px;color:var(--text)}
+.split .dl-only{display:block}
+@media(min-width:801px){#tarif .tarifs{margin-top:58px}}
 .dl-title em{font-style:normal;color:#ffd56a;white-space:nowrap}
 .dl-timer{display:flex;justify-content:center;gap:10px;margin:18px 0 0}
 .dl-timer div{flex:1;max-width:96px;padding:11px 4px 9px;border-radius:14px;background:#3a3e46;border:1px solid rgba(255,255,255,.1)}
@@ -991,6 +995,7 @@ section.bonus{padding-top:48px}
         </div>
         <p class="dl-note">8-dekabrdan so'ng har bir tarif <mark>1 million so'mga</mark> qimmatlashadi.</p>
       </div>
+      <p class="split"><b>Premium va VIP tariflarini 2 ga bo'lib to'lash mumkin</b>50% hozir, qolgan 50% 1 oy ichida.<span class="dl-only"> Birinchi qismini 8-dekabrgacha to'lasangiz, hozirgi narx saqlanib qoladi.</span></p>
     </div>
     <div class="tarifs">
       <div class="tf">
@@ -1123,6 +1128,7 @@ section.bonus{padding-top:48px}
       <details><summary>Savol-javob qanday o'tadi?<i class="m-x"></i></summary><p>Premium va VIP tariflarida Mirkamol Nosirjonov bilan 2 haftada 1 marta savol-javob bo'ladi. Yopiq chatda hamkasblar bilan klinik holatlarni muhokama qilasiz.</p></details>
       <details><summary>"Asoratsiz FESS" mini kursi qaysi tariflarda bor?<i class="m-x"></i></summary><p>Premium va VIP tariflarida sovg'a sifatida beriladi. Standard tarifga kirmaydi.</p></details>
       <details><summary>Qanday to'lov qilaman?<i class="m-x"></i></summary><p>Tarif tugmasini bosib, qisqa anketani to'ldiring. Menejerimiz Telegramda to'lov tafsilotlarini yuboradi. To'lovdan so'ng kursga kirish huquqi ochiladi.</p></details>
+      <details><summary>To'lovni bo'lib to'lasam bo'ladimi?<i class="m-x"></i></summary><p>Ha, Premium va VIP tariflarini 2 ga bo'lib to'lash mumkin: 50% hozir, qolgan 50% 1 oy ichida.<span class="dl-only"> Birinchi qismini 8-dekabrgacha to'lasangiz, hozirgi narx siz uchun saqlanib qoladi.</span> Standard tarifi bir martada to'lanadi.</p></details>
       <details><summary>Kafolat qanday ishlaydi?<i class="m-x"></i></summary><p>14 kun ichida darslardan natija olmasangiz, @mirkamol_menejer ga yozing. To'lovingiz ortiqcha savollarsiz qaytariladi.</p></details>
     </div>
   </div>
@@ -1541,6 +1547,7 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
   var base=cards.map(function(c){return parseInt(c.querySelector('.tp').textContent.replace(/\D/g,''),10)});
   function expire(){
     box.hidden=true;
+    [].forEach.call(document.querySelectorAll('.dl-only'),function(e){e.remove()});
     var promo=document.querySelector('.promo');if(promo)promo.hidden=true;
     cards.forEach(function(c,i){
       c.classList.remove('pre','cut','go');
