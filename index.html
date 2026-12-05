@@ -1290,7 +1290,7 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
   box.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 })();
 
-// Video-sharhlar: doiralar (1-qator + yashirin 2-qator). Mahalliy .mp4 va Kinescope videolar bo'lim ko'rinishiga yaqinlashganda yuklanadi
+// Video-sharhlar: doiralar (4-bo'limda 1-qator + yashirin 2-qator, 12-bo'limda bitta qator). Mahalliy .mp4 va Kinescope videolar bo'lim ko'rinishiga yaqinlashganda yuklanadi
 (function(){
   var all=[],api=null;
   function loadApi(cb){KP(function(a){api=a;cb()})}
@@ -1302,9 +1302,10 @@ function kpOnly(p){if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p
     var gal1=sc0.parentNode,gal2=gal1.cloneNode(true);gal2.classList.add('row2');
     var more=document.createElement('div');more.className='more';
     more.innerHTML="<h3>Yana <em>isbot</em> kerakmi?</h3><button class=\"more-btn\" type=\"button\" aria-expanded=\"false\">Barcha sharhlarni ko'rsatish <span class=\"cnt\">+"+(VIDEOS.length-half)+"</span>"+chev+"</button>";
-    if(!sc0.hasAttribute('data-more')){            // 12-bo'lim: tugmasiz, ikkala qator ochiq
-      gal1.after(gal2);gal2.classList.add('show');
-      setup(sc0,VIDEOS.slice(0,half),si+'a');setup(gal2.querySelector('[data-videos]'),VIDEOS.slice(half),si+'b');
+    if(!sc0.hasAttribute('data-more')){            // 12-bo'lim: tugmasiz, hamma video bitta qatorda
+      // yuqoridagi ikki qatorning oxirgi 4 tadan videosi birinchi chiqadi: ko'pchilik ularni hali ko'rmagan
+      var fresh=VIDEOS.slice(0,half).slice(-4).reverse().concat(VIDEOS.slice(half).slice(-4).reverse());
+      setup(sc0,fresh.concat(VIDEOS.filter(function(v){return fresh.indexOf(v)<0})),si+'a');
       return;
     }
     gal1.after(more);more.after(gal2);
