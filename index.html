@@ -672,15 +672,27 @@ section.bonus{padding-top:48px}
 .tp-was::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;border-radius:3px;background:#e5484d;transform:rotate(-4deg) scaleX(1);transform-origin:0 50%;transition:transform .45s ease-out}
 .tf .tp-was+.tp{margin-top:2px}
 .tp-was small{font-size:.66em;font-weight:700}
-.tp-save{align-self:flex-start;margin-top:12px;padding:7px 13px;border-radius:99px;background:#fdecec;border:1px solid #f3c4c6;color:#a3151c;font-size:13px;font-weight:700;line-height:1.35;transition:opacity .4s .35s,transform .4s .35s}.tp-save b,.lt .tf .tp-save b{color:inherit;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tf.pre .tp-was{color:var(--text);transform:translateY(var(--dy)) scale(var(--sc))}
 .lt .tf.vip.pre .tp-was{color:#231a04}
 .tf.pre .tp-was::after{transform:rotate(-4deg) scaleX(0)}
 .tf.pre.cut .tp-was::after{transform:rotate(-4deg) scaleX(1)}
 .tf.pre .tp{opacity:0}
-.tf.pre .tp-save{opacity:0;transform:translateY(8px)}
 .tf.go .tp{transform-origin:0 50%;animation:tpIn .7s cubic-bezier(.2,.9,.3,1.35) .2s both}
 @keyframes tpIn{from{opacity:0;transform:translateY(18px) scale(.6)}to{opacity:1;transform:none}}
+/* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
+.fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
+.fdl.on{visibility:visible;opacity:1;transform:none}
+.fdl p{margin:0 26px 10px 2px;font-family:Manrope,Inter,system-ui,sans-serif;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:#fff;text-align:left}
+.fdl p em{font-style:normal;color:#ffd56a;white-space:nowrap}
+.fdl-t{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
+.fdl-t b{display:block;padding:7px 0;border-radius:9px;background:#3b3e46;border:1px solid rgba(255,255,255,.1);font-family:Manrope,Inter,system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.fdl-t small{display:block;margin-top:4px;font-size:11px;line-height:1.2;color:#a7acb6}
+.fdl-x{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#a7acb6;font-size:19px;line-height:1;cursor:pointer}
+.fdl-x:hover{background:rgba(255,255,255,.08);color:#fff}
+body.modal-open .fdl{display:none}
+body.has-fdl footer{padding-bottom:170px}
+@media(max-width:600px){.fdl{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:200px;padding:10px 10px 9px;border-radius:15px}.fdl p{font-size:12.5px;margin-bottom:8px}.fdl p span{display:block}.fdl-t{gap:5px}.fdl-t b{padding:5px 0;font-size:16px}.fdl-t small{font-size:10px;margin-top:3px}.fdl-x{top:2px;right:2px}body.has-fdl footer{padding-bottom:140px}}
+@media(prefers-reduced-motion:reduce){.fdl{transition:none;transform:none}}
 /* YouTube'dagi ikkita katta sharh */
 .yts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;text-align:left}
 .ytc{display:flex;flex-direction:column;padding:14px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 22px 44px -26px rgba(0,0,0,.7)}
@@ -1238,6 +1250,17 @@ section.bonus{padding-top:48px}
   </div>
 </div>
 
+<div class="fdl" role="timer" aria-label="Narx oshishiga qolgan vaqt">
+  <button class="fdl-x" type="button" aria-label="Taymerni yopish">×</button>
+  <p>Narx oshishiga <span><em></em> qoldi</span></p>
+  <div class="fdl-t">
+    <div><b data-u="d">00</b><small>kun</small></div>
+    <div><b data-u="h">00</b><small>soat</small></div>
+    <div><b data-u="m">00</b><small>daq.</small></div>
+    <div><b data-u="s">00</b><small>son.</small></div>
+  </div>
+</div>
+
 <footer>© 2026 Dr. Mirkamol Nosirjonov · Barcha huquqlar himoyalangan</footer>
 
 <script>
@@ -1549,11 +1572,12 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
   var base=cards.map(function(c){return parseInt(c.querySelector('.tp').textContent.replace(/\D/g,''),10)});
   function expire(){
     box.hidden=true;
+    if(fl){fl.remove();fl=null;document.body.classList.remove('has-fdl')}
     [].forEach.call(document.querySelectorAll('.dl-only'),function(e){e.remove()});
     var promo=document.querySelector('.promo');if(promo)promo.hidden=true;
     cards.forEach(function(c,i){
       c.classList.remove('pre','cut','go');
-      [].forEach.call(c.querySelectorAll('.tp-was,.tp-save'),function(e){e.remove()});
+      [].forEach.call(c.querySelectorAll('.tp-was'),function(e){e.remove()});
       c.querySelector('.tp').innerHTML=price(base[i]+UP);
     });
     /* sahifaning boshqa joylaridagi Premium narxi */
@@ -1563,28 +1587,40 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     if(offer.length>1){offer[0].textContent=Math.round((FULL-now)/FULL*100)+'%';offer[1].textContent=num(FULL-now)+" so'mlik"}
     [].forEach.call(document.querySelectorAll('.b-tx small'),function(e){e.textContent=e.textContent.replace('4 997 000',num(now))});
   }
-  var rest='';
+  var fl=document.querySelector('.fdl');
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){
     var left=Math.ceil((end-Date.now())/1000);
     if(left<=0){clearInterval(t);expire();return false}
     var v={d:left/86400,h:left%86400/3600,m:left%3600/60,s:left%60};
-    for(var k in v){v[k]=Math.floor(v[k]);box.querySelector('[data-u="'+k+'"]').textContent=pad(v[k])}
-    rest=(v.d?v.d+' kun ':'')+pad(v.h)+':'+pad(v.m)+':'+pad(v.s);
-    [].forEach.call(document.querySelectorAll('.tp-save b'),function(e){e.textContent=rest});
+    for(var k in v){v[k]=Math.floor(v[k]);[box,fl].forEach(function(el){if(el)el.querySelector('[data-u="'+k+'"]').textContent=pad(v[k])})}
+    if(fl)fl.querySelector('p em').textContent=v.d?v.d+' kun':'bir kundan kam';
     return true
   }
   if(!tick())return;
   t=setInterval(tick,1000);
 
+  /* suzuvchi taymer: tariflarga yetganda chiqadi va tepaga qaytilsa ham qoladi; bosilsa tariflarga olib boradi */
+  if(fl){
+    var list=document.querySelector('.tarifs');
+    var show=function(){
+      if(list.getBoundingClientRect().top>innerHeight*.55)return;
+      removeEventListener('scroll',show);
+      if(fl){fl.classList.add('on');document.body.classList.add('has-fdl')}
+    };
+    addEventListener('scroll',show,{passive:true});show();
+    fl.addEventListener('click',function(e){
+      if(e.target.closest('.fdl-x')){fl.remove();fl=null;document.body.classList.remove('has-fdl');return}
+      list.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
+
   var animate='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
   cards.forEach(function(c,i){
-    var tp=c.querySelector('.tp'),was=document.createElement('div'),save=document.createElement('div');
+    var tp=c.querySelector('.tp'),was=document.createElement('div');
     was.className='tp-was';was.innerHTML=price(base[i]+UP);
     was.setAttribute('aria-label',"Muddatdan keyingi narx: "+num(base[i]+UP)+" so'm");
-    save.className='tp-save';save.innerHTML="⏳&nbsp; Narx oshishiga <b>"+rest+"</b>";
     tp.parentNode.insertBefore(was,tp);
-    var tn=c.querySelector('.tsplit')||c.querySelector('.tn');tn.parentNode.insertBefore(save,tn.nextSibling);
     if(!animate)return;
     /* boshlang'ich holat: qimmat narx katta bo'lib asosiy narx o'rnida turadi */
     function place(){
