@@ -688,6 +688,10 @@ section.bonus{padding-top:48px}
 .hero p.lead .wg:last-child{display:block;white-space:normal;margin-top:4px;text-wrap:balance}
 @media(min-width:801px){.hero p.lead{text-wrap:balance;font-size:16.5px;line-height:1.55;margin-top:16px}}
 @media(max-width:800px){.hero p.lead{text-wrap:pretty;font-size:16px;line-height:1.6;margin-top:16px}}
+@media(min-width:801px){.hero .cta-row{display:inline-flex;flex-direction:column;align-items:center}}
+.hero .cta-note{margin:14px 0 0;font-size:15px;font-weight:600;color:#c9ccd3}
+.hero .cta-note b{color:#e8b04a;font-weight:800}
+@media(max-width:800px){.hero .cta-note{text-align:center;font-size:14.5px}}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -745,7 +749,7 @@ body.has-fdl footer{padding-bottom:170px}
         <div class="chip"><b>21+</b><span>amaliy<br>video dars</span></div>
         <div class="chip"><b>1,5</b><span>oylik<br>dastur</span></div>
       </div>
-      <div class="cta-row"><a class="btn" href="#kimlar"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga chegirma bilan yozilish</b><small>Bor-yo'g'i 50 ta joy</small></span></a></div>
+      <div class="cta-row"><a class="btn" href="#kimlar"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga chegirma bilan yozilish</b><small>Bor-yo'g'i 50 ta joy</small></span></a><p class="cta-note"><b>100+</b> LOR shifokorlari safiga qo'shiling</p></div>
     </div>
     <figure class="doc">
       <img src="img/doctor.webp" alt="Dr. Mirkamol Nosirjonov, LOR-jarroh" width="1145" height="1374" fetchpriority="high">
