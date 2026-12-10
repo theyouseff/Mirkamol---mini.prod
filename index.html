@@ -720,6 +720,11 @@ section.bonus{padding-top:48px}
 @media(prefers-reduced-motion:reduce){.hl.mk{transition:none}}
 /* iPhone raqamlarni telefon havolasiga aylantirsa ham, rangi o'zgarmasin */
 a[href^="tel:"],a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;pointer-events:none}
+/* darslar narxi: nom, foyda, tagida alohida narxi */
+.vs.vsx li{flex-wrap:nowrap;align-items:flex-start;gap:14px;padding:17px 0}
+.vs.vsx li span{display:block;flex:1;line-height:1.55;text-wrap:pretty}
+.vs.vsx li em{display:block;margin-top:3px;padding:0;white-space:normal;color:var(--text);font-weight:800}
+.vs.vsx li::before{transform:none}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -982,18 +987,18 @@ body.has-fdl footer{padding-bottom:170px}
       <p>asoratlarsiz FESS sirlarini esa faqat sanoqli jarrohlar biladi.</p>
     </div>
     <h2 class="center h1l" style="margin-top:48px">Agar har bir darsni <span class="grad">alohida sotib olganingizda</span></h2>
-    <div class="vs">
+    <div class="vs vsx">
       <ol>
-        <li><span>Peshona bo'shlig'i: nazariya + Radiant'da MSKT</span><em>1 450 000 so'm</em></li>
-        <li><span>Sinus maxillaris: 3 kesimda KT tahlili</span><em>1 250 000 so'm</em></li>
-        <li><span>Sinus ethmoidalis</span><em>1 450 000 so'm</em></li>
-        <li><span>Burun lateral devori</span><em>1 250 000 so'm</em></li>
-        <li><span>Orqa ethmoidal katakchalar</span><em>1 250 000 so'm</em></li>
-        <li><span>Sinus sphenoidalis</span><em>1 450 000 so'm</em></li>
-        <li><span>Endoskopik peshona operatsiyalarida 5 ta muhim peshona drenaj sistemasi</span><em>1 000 000 so'm</em></li>
-        <li><span>Endoskopik frontotomiyada asosiy orientirlar</span><em>1 000 000 so'm</em></li>
-        <li><span>Bonus darslar: 15 oltin qoida, EPOS 2020, frontotomiya</span><em>Bebaho</em></li>
-        <li><span>5 ta check-list (PDF)</span><em>598 000 so'm</em></li>
+        <li><span>Peshona bo'shlig'i — operatsiyani qayerdan va qanday boshlashni MSKT da oldindan rejalashtirasiz <em>(Alohida: narxi 1 450 000 so'm)</em></span></li>
+        <li><span>Sinus maxillaris — tabiiy teshik va antrostomiya chegarasini uchta KT kesimida aniq topasiz <em>(Alohida: narxi 1 250 000 so'm)</em></span></li>
+        <li><span>Sinus ethmoidalis — g'alvirsimon katakchalarni ko'z va bosh suyagi asosiga zarar yetkazmay ochishni o'rganasiz <em>(Alohida: narxi 1 450 000 so'm)</em></span></li>
+        <li><span>Burun lateral devori — asosiy orientirlarni endoskopda ham, KT da ham adashmasdan taniysiz <em>(Alohida: narxi 1 250 000 so'm)</em></span></li>
+        <li><span>Orqa ethmoidal katakchalar — Onodi katakchasi va ko'ruv nervi atrofidagi xavfli zonalarni oldindan ko'rasiz <em>(Alohida: narxi 1 250 000 so'm)</em></span></li>
+        <li><span>Sinus sphenoidalis — asosiy bo'shliqqa uyqu arteriyasi va ko'ruv nervidan xavfsiz yo'l topasiz <em>(Alohida: narxi 1 450 000 so'm)</em></span></li>
+        <li><span>Peshona drenaj sistemasi — endoskopik peshona operatsiyalarida bilish shart bo'lgan 5 ta muhim sistema <em>(Alohida: narxi 1 000 000 so'm)</em></span></li>
+        <li><span>Endoskopik frontotomiya — peshona bo'shlig'iga kirishda adashmaslik uchun asosiy orientirlar <em>(Alohida: narxi 1 000 000 so'm)</em></span></li>
+        <li><span>Bonus darslar — 15 oltin qoida va EPOS 2020 asosida to'g'ri qaror qabul qilasiz <em>(Alohida: bebaho)</em></span></li>
+        <li><span>5 ta check-list (PDF) — har bir operatsiyadan oldin KT da birorta muhim detalni o'tkazib yubormaysiz <em>(Alohida: narxi 598 000 so'm)</em></span></li>
       </ol>
       <div class="sum"><span>Jami</span><em>10 698 000 so'm</em></div>
     </div>
