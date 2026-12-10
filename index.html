@@ -759,7 +759,7 @@ body.has-fdl footer{padding-bottom:170px}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bosh sahifaga qaytish">🩺 Dr. <span class="grad">Mirkamol</span></a>
-    <span class="promo">Maxsus narxlar <b>9-dekabrgacha</b></span>
+    <span class="promo">Maxsus narxlar <b>13-dekabrgacha</b></span>
   </div>
 </header>
 
@@ -1046,15 +1046,15 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="center">
       <span class="neon">Tariflar</span>
       <h2>O'zingizga mos <span class="grad">tarifni tanlang</span></h2>
-      <div class="deadline" data-deadline="2026-12-10T00:00:00+05:00">
-        <p class="dl-title">Maxsus narxlar faqat <em>9-dekabrgacha</em> amal qiladi!</p>
+      <div class="deadline" data-deadline="2026-12-14T00:00:00+05:00">
+        <p class="dl-title">Maxsus narxlar faqat <em>13-dekabrgacha</em> amal qiladi!</p>
         <div class="dl-timer" role="timer" aria-label="Maxsus narx tugashiga qolgan vaqt">
           <div><b data-u="d">00</b><small>kun</small></div>
           <div><b data-u="h">00</b><small>soat</small></div>
           <div><b data-u="m">00</b><small>daqiqa</small></div>
           <div><b data-u="s">00</b><small>soniya</small></div>
         </div>
-        <p class="dl-note">9-dekabrdan so'ng har bir tarif <mark>1 million so'mga</mark> qimmatlashadi.</p>
+        <p class="dl-note">13-dekabrdan so'ng har bir tarif <mark>1 million so'mga</mark> qimmatlashadi.</p>
       </div>
     </div>
     <div class="tarifs">
@@ -1190,7 +1190,7 @@ body.has-fdl footer{padding-bottom:170px}
       <details><summary>Savol-javob qanday o'tadi?<i class="m-x"></i></summary><p>Premium va VIP tariflarida Mirkamol Nosirjonov bilan 2 haftada 1 marta savol-javob bo'ladi. Yopiq chatda hamkasblar bilan klinik holatlarni muhokama qilasiz.</p></details>
       <details><summary>"Asoratsiz FESS" mini kursi qaysi tariflarda bor?<i class="m-x"></i></summary><p>Premium va VIP tariflarida sovg'a sifatida beriladi. Standard tarifga kirmaydi.</p></details>
       <details><summary>Qanday to'lov qilaman?<i class="m-x"></i></summary><p>Tarif tugmasini bosib, qisqa anketani to'ldiring. Menejerimiz Telegramda to'lov tafsilotlarini yuboradi. To'lovdan so'ng kursga kirish huquqi ochiladi.</p></details>
-      <details><summary>To'lovni bo'lib to'lasam bo'ladimi?<i class="m-x"></i></summary><p>Ha, Premium va VIP tariflarini 2 ga bo'lib to'lash mumkin: 50% hozir, qolgan 50% 1 oy ichida.<span class="dl-only"> Birinchi qismini 9-dekabrgacha to'lasangiz, hozirgi narx siz uchun saqlanib qoladi.</span> Standard tarifi bir martada to'lanadi.</p></details>
+      <details><summary>To'lovni bo'lib to'lasam bo'ladimi?<i class="m-x"></i></summary><p>Ha, Premium va VIP tariflarini 2 ga bo'lib to'lash mumkin: 50% hozir, qolgan 50% 1 oy ichida.<span class="dl-only"> Birinchi qismini 13-dekabrgacha to'lasangiz, hozirgi narx siz uchun saqlanib qoladi.</span> Standard tarifi bir martada to'lanadi.</p></details>
       <details><summary>Kafolat qanday ishlaydi?<i class="m-x"></i></summary><p>14 kun ichida darslardan natija olmasangiz, @mirkamol_menejer ga yozing. To'lovingiz ortiqcha savollarsiz qaytariladi.</p></details>
     </div>
   </div>
@@ -1609,43 +1609,25 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
 })();
 </script>
 <script>
-/* maxsus narx: taymer, tarif narxi animatsiyasi va muddatdan keyin avtomatik qimmatlashish */
+/* maxsus narx: taymer va tarif narxi animatsiyasi; muddat tugagach taymer 00 da to'xtaydi, sahifadagi hech narsa o'zgarmaydi */
 (function(){
   var box=document.querySelector('.deadline');if(!box)return;
   var end=new Date(box.dataset.deadline).getTime(),t;
-  var UP=1000000,FULL=13398000;
+  var UP=1000000;
   var cards=[].slice.call(document.querySelectorAll('.tarifs .tf'));
   function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
   function price(n){return num(n)+" <small>so'm</small>"}
   var base=cards.map(function(c){return parseInt(c.querySelector('.tp').textContent.replace(/\D/g,''),10)});
-  function expire(){
-    box.hidden=true;
-    if(fl){fl.remove();fl=null;document.body.classList.remove('has-fdl')}
-    [].forEach.call(document.querySelectorAll('.dl-only'),function(e){e.remove()});
-    var promo=document.querySelector('.promo');if(promo)promo.hidden=true;
-    cards.forEach(function(c,i){
-      c.classList.remove('pre','cut','go');
-      [].forEach.call(c.querySelectorAll('.tp-was'),function(e){e.remove()});
-      c.querySelector('.tp').innerHTML=price(base[i]+UP);
-    });
-    /* sahifaning boshqa joylaridagi Premium narxi */
-    var now=4997000+UP;
-    var pb=document.querySelector('.pricebox');if(pb)pb.innerHTML=price(now);
-    var offer=document.querySelectorAll('.offer .txt-lg b');
-    if(offer.length>1){offer[0].textContent=Math.round((FULL-now)/FULL*100)+'%';offer[1].textContent=num(FULL-now)+" so'mlik"}
-    [].forEach.call(document.querySelectorAll('.b-tx small'),function(e){e.textContent=e.textContent.replace('4 997 000',num(now))});
-  }
   var fl=document.querySelector('.fdl');
   function pad(n){return String(n).padStart(2,'0')}
   function tick(){
     var left=Math.ceil((end-Date.now())/1000);
-    if(left<=0){clearInterval(t);expire();return false}
+    if(left<=0){left=0;clearInterval(t)}
     var v={d:left/86400,h:left%86400/3600,m:left%3600/60,s:left%60};
     for(var k in v){v[k]=Math.floor(v[k]);[box,fl].forEach(function(el){if(el)el.querySelector('[data-u="'+k+'"]').textContent=pad(v[k])})}
     return true
   }
-  if(!tick())return;
-  t=setInterval(tick,1000);
+  t=setInterval(tick,1000);tick();
 
   /* suzuvchi taymer: 14 kunlik kafolatdan pastga tushilganda chiqadi; narx bo'limi ko'rinib turganda yashirinadi */
   if(fl){
