@@ -729,6 +729,10 @@ a[href^="tel:"],a[x-apple-data-detectors]{color:inherit!important;text-decoratio
 /* kompyuterda oltin qism bir qatorda, telefonda ikki qatorda */
 @media(min-width:801px){.bonus h2.bh .yl{white-space:nowrap;width:max-content;position:relative;left:50%;transform:translateX(-50%)}}
 @media(max-width:600px){.bonus h2.bh .yl{font-size:min(22px,calc((100vw - 40px)/14.6))}}
+/* narx va kafolat orasidagi bo'shliq qisqaroq */
+section#narx{padding-bottom:40px}
+section#narx+section{padding-top:48px}
+@media(max-width:800px){section#narx{padding-bottom:14px}section#narx+section{padding-top:22px}}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
