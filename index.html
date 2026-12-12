@@ -733,6 +733,19 @@ a[href^="tel:"],a[x-apple-data-detectors]{color:inherit!important;text-decoratio
 section#narx{padding-bottom:40px}
 section#narx+section{padding-top:48px}
 @media(max-width:800px){section#narx{padding-bottom:14px}section#narx+section{padding-top:22px}}
+/* telefonda: videolar yonga surilishini ko'rsatadigan qo'l */
+.swipe{display:none}
+@media(max-width:800px){
+.swipe{display:flex;justify-content:flex-end;margin:16px 6px 6px 0;pointer-events:none;transition:opacity .4s}
+.swipe svg{width:52px;height:49px;overflow:hidden}
+.swipe rect{fill:rgba(232,176,74,.28);animation:swipeCard 2s infinite}
+.swipe path{fill:#e8b04a;animation:swipeHand 2s infinite}
+.swipe.off{opacity:0}
+.vids+.swipe,.swipe+.vids{margin-top:6px}
+}
+@keyframes swipeHand{0%{transform:translateX(80px) scale(1);opacity:0}10%{transform:translateX(80px) scale(1);opacity:1}20%,60%{transform:translateX(175px) scale(.6);opacity:1}80%{transform:translateX(5px) scale(.6);opacity:1}100%{transform:translateX(5px) scale(.6);opacity:0}}
+@keyframes swipeCard{0%,60%{transform:translateX(0)}80%,100%{transform:translateX(-240px)}}
+@media(prefers-reduced-motion:reduce){.swipe rect,.swipe path{animation:none}}
 /* tariflarga yetgandan keyin o'ng pastda turadigan taymer */
 .fdl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:262px;padding:14px 14px 12px;border-radius:18px;border:1.5px solid rgba(232,176,74,.45);background:linear-gradient(170deg,#2b2e35,#1f2126);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);cursor:pointer;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s,visibility .35s}
 .fdl.on{visibility:visible;opacity:1;transform:none}
@@ -1384,6 +1397,9 @@ function stopYT(){if(YT){YT[0].replaceWith(YT[1]);YT=null}}
     b.replaceWith(f);YT=[f,b];
   });
 });
+// iPhone/Safari videoni o'zi o'ynata oladi: oraliq pleyersiz, bosish bilan darhol boshlanadi
+var NATIVE=/Apple/.test(navigator.vendor)&&!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
+function stream(id){return 'https://kinescope.io/'+id+'/master.m3u8'}
 function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}}ACTIVE=p}
 
 // Vertikal video-sharhlar: poster turadi, bosilganda Kinescope pleyeri ovoz bilan ochiladi
@@ -1403,6 +1419,17 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     c.el.querySelector('.hit').addEventListener('click',function(){
       if(c.p){c.el.classList.add('on');kpOnly(c.p);try{c.p.play()}catch(e){}return}
       if(c.el.classList.contains('loading'))return;
+      if(NATIVE&&!c.nat){
+        var v=document.createElement('video'),slot=document.getElementById(c.box);
+        v.src=stream(c.id);v.poster=c.el.querySelector('.vpost').src;v.controls=true;v.setAttribute('playsinline','');v.style.objectFit='cover';
+        slot.replaceWith(v);v.id=c.box;c.p=v;c.nat=true;
+        v.addEventListener('play',function(){kpOnly(v)});
+        v.addEventListener('error',function(){          // oqim ochilmasa: oddiy pleyerga qaytiladi
+          var d=document.createElement('div');d.id=c.box;v.replaceWith(d);c.p=null;c.el.classList.remove('on','loading');NATIVE=false;
+        });
+        c.el.classList.add('on');kpOnly(v);var x=v.play();if(x&&x.catch)x.catch(function(){});
+        return;
+      }
       c.el.classList.add('loading');                 // play tugmasi aylanuvchi yuklanishga aylanadi
       function show(){if(c.el.classList.contains('on'))return;c.el.classList.remove('loading');c.el.classList.add('on')}
       KP(function(api){
@@ -1454,18 +1481,28 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     var rings=list.map(function(item,i){
       var parts=item.split('@'),src=parts[0],poster=parts[1]||'';
       var local=/\.mp4$/i.test(src),fig=document.createElement('figure');fig.className='vc';
-      fig.innerHTML='<div class="ring">'+(local?'<video playsinline preload="none" poster="'+src.replace(/\.mp4$/,'.jpg')+'"></video>':'<div class="kpw">'+(poster?'<img class="kpost" alt="" loading="lazy" src="'+poster+'">':'')+'<div class="kp" id="kp'+si+'_'+i+'"></div></div>')+'<span class="shield" role="button" aria-label="Sharhni ko\'rish"></span></div>';
+      var id=src,pic=poster;
+      if(local)pic=src.replace(/\.mp4$/,'.jpg');
+      else if(NATIVE){local=true;src=stream(id)}
+      fig.innerHTML='<div class="ring">'+(local?'<video playsinline preload="none" poster="'+pic+'"></video>':'<div class="kpw">'+(poster?'<img class="kpost" alt="" loading="lazy" src="'+poster+'">':'')+'<div class="kp" id="kp'+si+'_'+i+'"></div></div>')+'<span class="shield" role="button" aria-label="Sharhni ko\'rish"></span></div>';
       sc.appendChild(fig);
-      var r={el:fig.firstChild,src:src,local:local,lazy:!!poster,box:'kp'+si+'_'+i,p:null};all.push(r);return r;
+      var r={el:fig.firstChild,src:src,id:id,pic:pic,local:local,lazy:!!poster,box:'kp'+si+'_'+i,p:null};all.push(r);return r;
     });
     function on(r,v){r.el.classList.toggle('playing',v);r.el.parentNode.classList.toggle('big',v);if(v)setTimeout(function(){r.el.parentNode.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})},750)}
     function prog(r,t,d){if(d)r.el.style.setProperty('--p',t/d*100)}
     function initLocal(r){
-      var v=r.el.querySelector('video');v.preload='none';v.poster=r.src.replace(/\.mp4$/,'.jpg');v.src=r.src;r.p=v;
+      if(r.p)return;
+      var v=r.el.querySelector('video');v.preload='none';v.poster=r.pic;v.src=r.src;r.p=v;
       v.addEventListener('play',function(){on(r,true)});
-      v.addEventListener('pause',function(){on(r,false)});
+      v.addEventListener('playing',function(){r.el.classList.remove('loading');r.el.classList.add('started')});
+      v.addEventListener('pause',function(){on(r,false);r.el.classList.remove('loading')});
       v.addEventListener('timeupdate',function(){prog(r,v.currentTime,v.duration)});
       v.addEventListener('ended',function(){on(r,false);r.el.style.setProperty('--p',0);v.currentTime=0});
+      if(r.src!==r.id)v.addEventListener('error',function(){   // oqim ochilmasa: oddiy pleyerga qaytiladi
+        var k=document.createElement('div');k.className='kpw';
+        k.innerHTML='<img class="kpost" alt="" src="'+r.pic+'"><div class="kp" id="'+r.box+'"></div>';
+        v.replaceWith(k);r.local=false;r.p=null;r.el.classList.remove('loading','started');
+      });
     }
     function initKp(r,play){
       if(r.creating)return;r.creating=true;
@@ -1485,29 +1522,28 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     }
     // hammasini birdan yuklasak telefon qotadi: faqat ekranda ko'rinib turgan doiralar pleyeri oldindan tayyorlanadi
     function warm(r){
-      if(r.local)return;
-      if(!('IntersectionObserver' in window)){initKp(r);return}
+      if(!('IntersectionObserver' in window)){if(!r.local)initKp(r);return}
       var t,o=new IntersectionObserver(function(e){
         clearTimeout(t);
         if(!e[e.length-1].isIntersecting)return;
-        t=setTimeout(function(){o.disconnect();initKp(r)},350);   // tez o'tib ketilsa yuklanmaydi
+        t=setTimeout(function(){o.disconnect();if(r.local){if(r.p&&r.p.paused&&!r.p.currentTime){r.p.preload='auto';r.p.load()}}else initKp(r)},350);   // tez o'tib ketilsa yuklanmaydi
       },{threshold:.4});
       o.observe(r.el);
     }
     function init(){
       if(init.done)return;init.done=true;
-      rings.forEach(function(r){if(r.local)initLocal(r)});
-      if(rings.some(function(r){return !r.local}))loadApi(function(){rings.forEach(warm)});
+      rings.forEach(function(r){if(r.local){initLocal(r);if(r.src!==r.id)warm(r)}});
+      if(rings.some(function(r){return !r.local}))loadApi(function(){rings.forEach(function(r){if(!r.local)warm(r)})});
     }
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();init()}},{rootMargin:'600px 0px'});io.observe(sc);
     }else init();
     rings.forEach(function(r){
       r.el.querySelector('.shield').addEventListener('click',function(){
-        if(!r.p){r.want=true;r.el.classList.add('loading');loadApi(function(){initKp(r,true)});return}
+        if(!r.p){if(r.local)initLocal(r);else{r.want=true;r.el.classList.add('loading');loadApi(function(){initKp(r,true)});return}}
         if(r.el.classList.contains('playing')){try{r.p.pause()}catch(e){}return}
-        if(!r.local&&!r.el.classList.contains('started'))r.el.classList.add('loading');
-        pauseOthers(r);stopYT();if(!r.local)kpOnly(r.p);else if(ACTIVE){try{ACTIVE.pause()}catch(e){}ACTIVE=null}
+        if(!r.el.classList.contains('started'))r.el.classList.add('loading');
+        pauseOthers(r);kpOnly(r.p);
         try{var x=r.p.play();if(x&&x.catch)x.catch(function(){})}catch(e){}
       });
     });
@@ -1705,6 +1741,19 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     setTimeout(function(){m.classList.add('on')},250);
   },{threshold:1,rootMargin:'0px 0px -15% 0px'});
   io.observe(m);
+})();
+
+/* surish ishorasi: qator surilguncha turadi */
+(function(){
+  var card=function(x){return '<rect x="'+x+'" width="200" height="200" rx="14"/>'};
+  var hand='<svg viewBox="0 0 320 300" aria-hidden="true">'+card(0)+card(240)+card(480)+'<path d="M70 165V40a24 24 0 0 1 48 0v72c8-12 34-12 41 5 10-11 36-9 41 10 15-11 40-3 40 24v48c0 40-26 89-46 101H112c-20-10-43-47-72-100-13-23-14-38 0-46 12-7 26 1 30 11z"/></svg>';
+  [].forEach.call(document.querySelectorAll('#vids,.circles'),function(row){
+    var h=document.createElement('div');h.className='swipe';h.setAttribute('aria-hidden','true');h.innerHTML=hand;
+    row.parentNode.insertBefore(h,row);
+    var from=null;
+    row.addEventListener('touchstart',function(){from=row.scrollLeft},{passive:true});
+    row.addEventListener('scroll',function(){if(from!==null&&Math.abs(row.scrollLeft-from)>40)h.classList.add('off')},{passive:true});
+  });
 })();
 </script>
 </body>
