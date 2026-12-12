@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://player.kinescope.io"><link rel="preconnect" href="https://kinescope.io"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --bg2:#fbf7ee; --card:#ffffff; --card2:#fffcf6; --line:#ece2c8;
@@ -1483,10 +1483,21 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
         p.on(E.TimeUpdate,function(e){var d=e&&e.data;if(d)prog(r,d.currentTime,d.duration)});
       });
     }
+    // hammasini birdan yuklasak telefon qotadi: faqat ekranda ko'rinib turgan doiralar pleyeri oldindan tayyorlanadi
+    function warm(r){
+      if(r.local)return;
+      if(!('IntersectionObserver' in window)){initKp(r);return}
+      var t,o=new IntersectionObserver(function(e){
+        clearTimeout(t);
+        if(!e[e.length-1].isIntersecting)return;
+        t=setTimeout(function(){o.disconnect();initKp(r)},350);   // tez o'tib ketilsa yuklanmaydi
+      },{threshold:.4});
+      o.observe(r.el);
+    }
     function init(){
       if(init.done)return;init.done=true;
       rings.forEach(function(r){if(r.local)initLocal(r)});
-      if(rings.some(function(r){return !r.local}))loadApi(function(){rings.forEach(function(r){if(!r.local)initKp(r)})});   // hamma pleyer oldindan tayyorlanadi: bosilganda darhol boshlanadi
+      if(rings.some(function(r){return !r.local}))loadApi(function(){rings.forEach(warm)});
     }
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();init()}},{rootMargin:'600px 0px'});io.observe(sc);
