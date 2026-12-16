@@ -27,6 +27,7 @@ export const SECTIONS = [
   ['muallif', 'Muallif haqida'],
   ['sharhlar', 'Hamkasblar fikri (video)'],
   ['dastur', 'Dastur: 7 modul'],
+  ['natija', 'Kursdan keyingi natija'],
   ['qiymat', 'Qancha turadi'],
   ['bonus', 'Bonus: mini kurs'],
   ['narx', 'Chegirma narxi'],
