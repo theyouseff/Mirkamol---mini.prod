@@ -6,3 +6,4 @@
 
 /video/web/*.MOV
 /video/web/*.mov
+node_modules

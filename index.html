@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/track.js" defer></script>
 <link rel="preconnect" href="https://player.kinescope.io"><link rel="preconnect" href="https://kinescope.io"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -803,7 +804,7 @@ body.has-fdl footer{padding-bottom:170px}
         <div class="chip"><b>21+</b><span>amaliy<br>video dars</span></div>
         <div class="chip"><b>1,5</b><span>oylik<br>dastur</span></div>
       </div>
-      <div class="cta-row"><a class="btn" href="#kimlar"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga chegirma bilan yozilish</b><small>Bor-yo'g'i 50 ta joy</small></span></a><p class="cta-note"><b>100+</b> LOR shifokorlari safiga qo'shiling</p></div>
+      <div class="cta-row"><a class="btn" href="#kimlar" data-trk="Kursga chegirma bilan yozilish (bosh ekran)" data-trk-type="cta"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Kursga chegirma bilan yozilish</b><small>Bor-yo'g'i 50 ta joy</small></span></a><p class="cta-note"><b>100+</b> LOR shifokorlari safiga qo'shiling</p></div>
     </div>
     <figure class="doc">
       <img src="img/doctor.webp" alt="Dr. Mirkamol Nosirjonov, LOR-rino-jarroh" width="1145" height="1374" fetchpriority="high">
@@ -844,7 +845,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 3. MUALLIF -->
-<section class="lt lt2">
+<section class="lt lt2" id="muallif">
   <div class="wrap who-top"><h2 class="why-h">Nega manga <span class="grad">ishonishingiz kerak?</span></h2></div>
   <div class="wrap about">
     <figure class="photo"><img src="img/doctor.webp" alt="Dr. Mirkamol Nosirjonov, LOR-rino-jarroh" width="1145" height="1374" loading="lazy"></figure>
@@ -866,7 +867,7 @@ body.has-fdl footer{padding-bottom:170px}
           <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="6.67" fill="#00732f"/><rect x="0" y="6.67" width="30" height="6.66" fill="#fff"/><rect x="0" y="13.33" width="30" height="6.67" fill="#000"/><rect x="0" y="0" width="8" height="20" fill="#ff0000"/></svg>Dubay</li>
           <li><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="0" width="30" height="6.67" fill="#fff"/><rect x="0" y="6.67" width="30" height="6.66" fill="#0039a6"/><rect x="0" y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg>Rossiya</li>
       </ul>
-      <a class="btn" href="#sharhlar"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Dasturga oid sharhlarni ko'rish</b></span></a>
+      <a class="btn" href="#sharhlar" data-trk="Dasturga oid sharhlarni ko'rish"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Dasturga oid sharhlarni ko'rish</b></span></a>
     </div>
   </div>
 </section>
@@ -998,7 +999,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 6. VALUE STACK -->
-<section class="alt lt lt2">
+<section class="alt lt lt2" id="qiymat">
   <div class="wrap narrow">
     <h2 class="center h1l">Xo'sh, bularning barchasi <span class="grad">qancha turadi?</span></h2>
     <div class="txt-lg" style="margin-top:22px">
@@ -1027,7 +1028,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 7-8. BONUS: MINI KURS -->
-<section class="lt bonus">
+<section class="lt bonus" id="bonus">
   <div class="wrap narrow">
     <div class="center">
       <h2 class="bh">Faqat shularning <span class="grad">o'zimi?</span><span class="grad yl">14-dekabrgacha qo'shilganlarga yana bonus qilib…</span></h2>
@@ -1067,7 +1068,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 10. KAFOLAT -->
-<section class="alt">
+<section class="alt" id="kafolat">
   <div class="wrap">
     <h2 class="big-h">Sizda hech qanday shubha qolmasligi uchun <span class="grad">bunga tayyorman...</span></h2>
     <div class="dark guar">
@@ -1084,7 +1085,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 11. NEGA CHEGIRMA -->
-<section class="lt">
+<section class="lt" id="nega">
   <div class="wrap">
     <div class="dark why">
       <h2 class="big-h" style="margin-bottom:26px">Nega bunday <span class="grad">chegirma qilayotganimni</span> bilasizmi?</h2>
@@ -1105,7 +1106,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 12. HAMKASBLAR FIKRLARI x2 -->
-<section class="alt rev">
+<section class="alt rev" id="natijalar">
   <div class="wrap center">
     <h2>Har qanday va'dadan ko'ra <br><span class="grad">haqiqiy natijalar ishonchliroq</span></h2>
     <div class="yts">
@@ -1119,7 +1120,7 @@ body.has-fdl footer{padding-bottom:170px}
       </article>
     </div>
     <div class="gal"><button class="nav prev" type="button" aria-label="Oldingi">&#8249;</button><div class="circles" data-videos></div><button class="nav next" type="button" aria-label="Keyingi">&#8250;</button></div>
-    <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Men ham yozilaman</b><small>Bor-yo'g'i 50 ta joy</small></span></a></div>
+    <div class="cta-row"><a class="btn" href="#tarif" data-trk="Men ham yozilaman (natijalar)" data-trk-type="cta"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Men ham yozilaman</b><small>Bor-yo'g'i 50 ta joy</small></span></a></div>
   </div>
 </section>
 
@@ -1154,7 +1155,7 @@ body.has-fdl footer{padding-bottom:170px}
           <li class="off">"Asoratsiz FESS" mini kursi</li>
           <li class="off">Umrbod kirish huquqi</li>
         </ul>
-        <a class="tbtn" data-tarif="Standard" href="#">Standard tanlash</a>
+        <a class="tbtn" data-tarif="Standard" data-trk="Tarif: Standard" href="#">Standard tanlash</a>
       </div>
       <div class="tf pop">
         <span class="tag">Eng ko'p tanlanadi</span>
@@ -1172,7 +1173,7 @@ body.has-fdl footer{padding-bottom:170px}
           <li>Darslar uchun <b>alohida platforma</b></li>
           <li><b>Yangi darslar</b> bepul qo'shiladi</li>
         </ul>
-        <a class="tbtn" data-tarif="Premium" href="#">Premium tanlash</a>
+        <a class="tbtn" data-tarif="Premium" data-trk="Tarif: Premium" href="#">Premium tanlash</a>
       </div>
       <div class="tf vip">
         <h3>VIP</h3>
@@ -1185,14 +1186,14 @@ body.has-fdl footer{padding-bottom:170px}
           <li>Mirkamol Nosirjonov bilan <b>2 marta operatsiyada ishtirok etish</b> imkoniyati</li>
           <li><b>1 yil davomida</b> shaxsiy qo'llab-quvvatlash: savollaringiz va murakkab klinik holatlar bo'yicha ustozdan maslahat va yo'l-yo'riq olish</li>
         </ul>
-        <a class="tbtn" data-tarif="VIP" href="#">VIP tanlash</a>
+        <a class="tbtn" data-tarif="VIP" data-trk="Tarif: VIP" href="#">VIP tanlash</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 13. KAFOLAT x2 -->
-<section class="lt">
+<section class="lt" id="ps">
   <div class="wrap">
     <div class="dark ps">
       <h2>P.S. Unutmang: bugungi barcha investitsiyangiz <span class="grad">14 kun davomida himoyalangan</span></h2>
@@ -1202,7 +1203,7 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 14. FAQ -->
-<section class="alt lt lt2">
+<section class="alt lt lt2" id="faq">
   <div class="wrap narrow">
     <div class="center">
       <span class="neon">FAQ</span>
@@ -1223,11 +1224,11 @@ body.has-fdl footer{padding-bottom:170px}
 </section>
 
 <!-- 15. LAST CTA -->
-<section class="last">
+<section class="last" id="yakun">
   <div class="wrap narrow">
     <h2>Keyingi FESS operatsiyangizni <span class="grad">ishonch bilan</span> boshlang</h2>
     <p class="sub" style="margin:14px auto 0;text-wrap:balance">1,5 oy ichida kuniga atigi 30 daqiqa ajratib, chet elda o'rganilgan bilim va 100+ FESS tajribasi asosida va 14 kunlik pulni qaytarish kafolati.</p>
-    <div class="cta-row"><a class="btn" href="#tarif"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Ha, kursga yozilaman</b><small>4 997 000 so'mdan · 14 kun kafolat</small></span></a></div>
+    <div class="cta-row"><a class="btn" href="#tarif" data-trk="Ha, kursga yozilaman (oxirgi chaqiruv)" data-trk-type="cta"><span class="b-ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><i class="b-line"></i><span class="b-tx"><b>Ha, kursga yozilaman</b><small>4 997 000 so'mdan · 14 kun kafolat</small></span></a></div>
     <p class="note">Kurs ta'lim maqsadida tayyorlangan va malakali shifokorlar uchun mo'ljallangan. U klinik tayyorgarlik va ustoz nazoratini almashtirmaydi.</p>
   </div>
 </section>
@@ -1316,15 +1317,15 @@ body.has-fdl footer{padding-bottom:170px}
       <h3>Oxirgi qadam!</h3>
       <div id="channelBlock" hidden>
         <p>Menejer bog'languncha dasturda o'qigan LOR hamkasblaringiz sharhlarini ko'ring:</p>
-        <a class="fbtn" id="channelBtn" target="_blank" rel="noopener">Hamkasblar sharhi: yopiq kanalga o'tish</a>
+        <a class="fbtn" id="channelBtn" data-trk="Yopiq kanal (anketadan keyin)" target="_blank" rel="noopener">Hamkasblar sharhi: yopiq kanalga o'tish</a>
       </div>
       <p id="successText">Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:</p>
-      <a class="fbtn fbtn--tg" id="mgrBtn" target="_blank" rel="noopener">@mirkamol_menejer</a>
+      <a class="fbtn fbtn--tg" id="mgrBtn" data-trk="Menejerga yozish (anketadan keyin)" target="_blank" rel="noopener">@mirkamol_menejer</a>
     </div>
   </div>
 </div>
 
-<div class="fdl" role="timer" aria-label="Narx oshishiga qolgan vaqt">
+<div class="fdl" role="timer" data-trk="Suzuvchi taymer" aria-label="Narx oshishiga qolgan vaqt">
   <button class="fdl-x" type="button" aria-label="Taymerni yopish">×</button>
   <p><i class="fdl-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="8" y="13" width="3" height="3" rx=".6" class="f"/></svg></i><span><em>Dastur</em> narx oshishiga</span></p>
   <div class="fdl-t">
@@ -1411,7 +1412,7 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     a.innerHTML='<img class="vpost" alt="" loading="lazy"><div class="vkp"><div id="vkp'+i+'"></div></div><div class="cv"><span class="snd">'+snd+"Ovoz bilan ko'rish</span><div class=\"mt\"><b></b><span></span></div></div><span class=\"pb\"><svg viewBox=\"0 0 24 24\"><path d=\"M8 5v14l11-7z\" fill=\"currentColor\"/></svg></span><button class=\"hit\" type=\"button\"></button>";
     a.querySelector('.vpost').src=v[1];
     a.querySelector('.mt b').textContent=v[2];a.querySelector('.mt span').textContent=v[3];
-    a.querySelector('.hit').setAttribute('aria-label',"Videoni ko'rish: "+v[2]);
+    a.querySelector('.hit').setAttribute('aria-label',"Videoni ko'rish: "+v[2]);a.querySelector('.hit').setAttribute('data-trk','Vertikal sharh '+(i+1));
     box.appendChild(a);
     return {el:a,id:v[0],box:'vkp'+i,p:null};
   });
@@ -1484,7 +1485,7 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
       var id=src,pic=poster;
       if(local)pic=src.replace(/\.mp4$/,'.jpg');
       else if(NATIVE){local=true;src=stream(id)}
-      fig.innerHTML='<div class="ring">'+(local?'<video playsinline preload="none" poster="'+pic+'"></video>':'<div class="kpw">'+(poster?'<img class="kpost" alt="" loading="lazy" src="'+poster+'">':'')+'<div class="kp" id="kp'+si+'_'+i+'"></div></div>')+'<span class="shield" role="button" aria-label="Sharhni ko\'rish"></span></div>';
+      fig.innerHTML='<div class="ring">'+(local?'<video playsinline preload="none" poster="'+pic+'"></video>':'<div class="kpw">'+(poster?'<img class="kpost" alt="" loading="lazy" src="'+poster+'">':'')+'<div class="kp" id="kp'+si+'_'+i+'"></div></div>')+'<span class="shield" role="button" aria-label="Sharhni ko\'rish" data-trk="Doira sharh '+(pic.split('/').pop().replace(/\.\w+$/,''))+'"></span></div>';
       sc.appendChild(fig);
       var r={el:fig.firstChild,src:src,id:id,pic:pic,local:local,lazy:!!poster,box:'kp'+si+'_'+i,p:null};all.push(r);return r;
     });
@@ -1642,6 +1643,7 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     var m=check(i);if(m){err.textContent=m;return}
     var d={tarif:tarif,region:val('region'),specialty:val('specialty'),experience:val('experience'),pains:pains(),
       pain_other:other.hidden?'':txt('pain_other'),goal:txt('goal'),ready:val('ready'),name:txt('name'),contact:'+998'+txt('contact').replace(/\D/g,''),website:txt('website')};
+    try{if(window.TRK){TRK.track('form_submit',tarif?'Tarif: '+tarif:'Anketa',{section:'modal'});d.trk=TRK.ctx()}}catch(x){}
     send.disabled=true;send.textContent='Yuborilmoqda...';
     function done(ok){
       send.disabled=false;send.textContent="Anketani yuborish va menejerga o'tish";
@@ -1653,8 +1655,9 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
       if(CHANNEL_URL){document.getElementById('channelBtn').href=CHANNEL_URL;ch.hidden=false}
       modal.classList.add('is-done');i=0;
     }
+    // server avval CRM'ga yozadi, keyin Telegram guruhga yuboradi; guruhga yetmasa — mijoz javoblarni menejerga o'zi yuboradi (zaxira)
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){done(r.ok)}).catch(function(){done(false)});
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){done(!!(r.ok&&j&&j.telegram))})}).catch(function(){done(false)});
   });
   // telefon: faqat raqam, 90 123 45 67 ko'rinishida
   var ph=form.elements.contact;
