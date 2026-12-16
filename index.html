@@ -656,6 +656,19 @@ section .who-top{position:relative;z-index:2;margin-bottom:76px}
 .success p{margin:14px 0;color:#5f6470}
 .success .fbtn{display:flex;width:100%}
 .success .fbtn--tg{background:#229ed9;color:#fff}
+#channelBlock p{margin:14px 0;font-size:17px;line-height:1.6;color:#33363d;text-wrap:pretty}
+#channelBlock b{color:#111214}
+#channelBlock .ch-lead{font-size:19px;font-weight:700;line-height:1.4;color:#1c1d20;text-wrap:balance}
+.ch-card{text-align:left;background:#f4f9fc;border:1px solid #d6e9f5;border-radius:16px;padding:16px 16px 14px;font-size:17px;line-height:1.5;color:#33363d}
+#channelBlock .ch-card p{margin:0 0 10px}
+.ch-card ul{list-style:none;margin:0;padding:0}
+.ch-card li{position:relative;padding:0 0 0 28px;margin-top:9px}
+.ch-card li::before{content:"✓";position:absolute;left:2px;top:0;font-weight:800;color:#229ed9}
+.ch-foot{position:sticky;bottom:-38px;margin:0 -4px -38px;padding:10px 4px 20px;background:#fff;box-shadow:0 -12px 14px -8px #fff}
+.success .ch-timer{margin:12px 0 0;font-size:13px;color:#8a8f99}
+.ch-timer b{display:inline-block;min-width:24px;height:24px;line-height:21px;border:1.5px solid #229ed9;border-radius:99px;color:#229ed9;font-variant-numeric:tabular-nums}
+.ch-timer[hidden],#channelBlock[hidden],#fallbackBlock[hidden]{display:none}
+@media(max-width:520px){.success h3{font-size:22px}.success__icon{width:52px;height:52px;margin:0 auto 10px;font-size:26px}.ch-foot{bottom:-26px;margin-bottom:-26px;padding-bottom:14px}}
 body.modal-open{overflow:hidden}
 @media(max-width:520px){.modal{padding:10px}.modal__box{padding:26px 18px;border-radius:22px}.fbtn{padding:14px 12px;font-size:14px}}
 .more h3 em{font-family:inherit;font-style:normal;font-weight:800;background:linear-gradient(180deg,#f8dc92 0%,#e8b04a 60%,#d49a33 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1314,13 +1327,27 @@ body.has-fdl footer{padding-bottom:170px}
     </form>
     <div class="success" id="success">
       <div class="success__icon">✓</div>
-      <h3>Oxirgi qadam!</h3>
+      <h3 id="successTitle">Oxirgi qadam!</h3>
       <div id="channelBlock" hidden>
-        <p>Menejer bog'languncha dasturda o'qigan LOR hamkasblaringiz sharhlarini ko'ring:</p>
-        <a class="fbtn" id="channelBtn" data-trk="Yopiq kanal (anketadan keyin)" target="_blank" rel="noopener">Hamkasblar sharhi: yopiq kanalga o'tish</a>
+        <p class="ch-lead">24 soat ichida operatorimiz siz bilan bog'lanadi.</p>
+        <div class="ch-card">
+          <p><b>Ungacha sizga taklifim bor</b>, men LOR jarrohlari uchun:</p>
+          <ul>
+            <li>Real operatsiyalar va amaliy jarrohlik kuzatuvlari</li>
+            <li>Kursda qatnashgan hamkasblarimizning fikrlari</li>
+            <li>KT'dagi anatomik variantlar va ularni aniqlash bo‘yicha amaliy videodarslarni</li>
+          </ul>
+        </div>
+        <p><b>yopiq Telegram kanaliga</b> joylaganman. Kanalga kirib, <b>birin-ketin tanishib chiqing</b>.</p>
+        <div class="ch-foot">
+          <a class="fbtn fbtn--tg" id="channelBtn" data-trk="Yopiq kanal (anketadan keyin)" href="https://t.me/+WZTijXoUMG1mMTQy" target="_blank" rel="noopener">Yopiq Telegram kanaliga o‘tish</a>
+          <p class="ch-timer" id="chTimer">Avtomatik o‘tish: <b id="chSec">15</b> soniya</p>
+        </div>
       </div>
-      <p id="successText">Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:</p>
-      <a class="fbtn fbtn--tg" id="mgrBtn" data-trk="Menejerga yozish (anketadan keyin)" target="_blank" rel="noopener">@mirkamol_menejer</a>
+      <div id="fallbackBlock">
+        <p>Anketani yakunlash uchun javoblaringizni menejerimizga Telegramda yuboring:</p>
+        <a class="fbtn fbtn--tg" id="mgrBtn" data-trk="Menejerga yozish (anketadan keyin)" target="_blank" rel="noopener">@mirkamol_menejer</a>
+      </div>
     </div>
   </div>
 </div>
@@ -1582,7 +1609,21 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
 
 // ===== Anketa =====
 (function(){
-  var CHANNEL_URL='';        // yopiq "Hamkasblar sharhi" kanali havolasi
+  var CHANNEL_WAIT=15;       // necha soniyadan keyin yopiq kanalga avtomatik o'tadi (havola: #channelBtn)
+  var chBtn=document.getElementById('channelBtn'),chTimer=document.getElementById('chTimer'),chInt=null;
+  function stopTimer(){clearInterval(chInt);chInt=null;chTimer.hidden=true}
+  function startTimer(){
+    var end=Date.now()+CHANNEL_WAIT*1000,sec=document.getElementById('chSec');
+    stopTimer();sec.textContent=CHANNEL_WAIT;chTimer.hidden=false;
+    chInt=setInterval(function(){
+      var left=Math.max(0,Math.ceil((end-Date.now())/1000));sec.textContent=left;
+      if(left)return;
+      stopTimer();
+      try{if(window.TRK)TRK.track('telegram','Yopiq kanal (avtomatik)',{section:'modal'})}catch(x){}
+      location.href=chBtn.href;               // shu oynada: yangi oynani brauzer bloklab qo'yadi
+    },250);
+  }
+  chBtn.addEventListener('click',stopTimer);
   var ENDPOINT='/api/lead';
   var modal=document.getElementById('modal'),form=document.getElementById('leadForm');
   var steps=[].slice.call(form.querySelectorAll('.fstep'));
@@ -1623,6 +1664,7 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
     modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
   }
   function close(){
+    stopTimer();
     modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
     if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}
   }
@@ -1650,10 +1692,12 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
       var hello="Assalomu alaykum! FESS kursi anketasini to'ldirdim.\nIsm: "+d.name+"\nTelefon: "+d.contact+(tarif?"\nTarif: "+tarif:"");
       if(!ok)hello+="\nHudud: "+d.region+"\nMutaxassislik: "+d.specialty+"\nTajriba: "+d.experience+"\nQiynayotgani: "+d.pains.concat(d.pain_other||[]).join('; ')+"\nKutuv: "+d.goal+"\nTayyorlik: "+d.ready;
       document.getElementById('mgrBtn').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent(hello);
-      document.getElementById('successText').textContent=ok?"Menejerimiz sizga Telegramda yozadi. Kutmasdan hozir yozishingiz ham mumkin:":"Anketani yakunlash uchun javoblaringizni menejerimizga Telegramda yuboring:";
-      var ch=document.getElementById('channelBlock');
-      if(CHANNEL_URL){document.getElementById('channelBtn').href=CHANNEL_URL;ch.hidden=false}
+      document.getElementById('successTitle').textContent=ok?"Arizangiz qabul qilindi!":"Oxirgi qadam!";
+      document.getElementById('channelBlock').hidden=!ok;
+      document.getElementById('fallbackBlock').hidden=ok;
       modal.classList.add('is-done');i=0;
+      modal.querySelector('.modal__box').scrollTop=0;
+      if(ok&&modal.classList.contains('is-open'))startTimer();else stopTimer();
     }
     // server avval CRM'ga yozadi, keyin Telegram guruhga yuboradi; guruhga yetmasa — mijoz javoblarni menejerga o'zi yuboradi (zaxira)
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
