@@ -1149,7 +1149,7 @@ body.has-fdl footer{padding-bottom:170px}
         <p>Bundan 8 yil oldin bu sohaga yangi kirgan edim.</p>
         <p>Vaqt o'tishi bilan FESS bo'yicha nazariy bilimlarim oshdi. Ko'p narsani bilardim, lekin ularni amalda qanday qo'llashni hali yaxshi bilmasdim.</p>
         <p><b>Nazariyani bilish boshqa, uni operatsiya vaqtida to'g'ri qo'llay olish esa butunlay boshqa narsa ekanini</b> o'shanda tushundim.</p>
-        <p>Amaliyotni yaxshiroq o'rganish uchun chet elga borishimga to'g'ri keldi. Bu esa <b>kamida $2 000 xarajat</b> degani.</p>
+        <p>Amaliyotni yaxshiroq o'rganish uchun chet elga borishimga to'g'ri keldi. Bu esa <span class="hl mk"><b>kamida $2 000 xarajat</b></span> degani.</p>
         <p>Buning ustiga, bir marta borish bilan hammasini o'rganib bo'lmasdi. <b>Darslarning yozib olingan varianti berilmasdi.</b> Faqat eshitganlaringizni daftarga yozib olishingiz yoki eslab qolishingiz kerak edi.</p>
         <p>O'rganganlaringizni qayta takrorlash uchun yana chet elga borish va yana pul sarflashga to'g'ri kelardi.</p>
         <p>Shu sababli 8 yil davomida chet el davlatlarida turli bilimlarni egalladim. <b>100+ dan ortiq FESS operatsiyalari</b> orqali tajriba to'pladim.</p>
@@ -1873,13 +1873,15 @@ function kpOnly(p){stopYT();if(ACTIVE&&ACTIVE!==p){try{ACTIVE.pause()}catch(e){}
 
 /* marker: ibora ekranda to'liq ko'ringanda bir marta chiziladi */
 (function(){
-  var m=document.querySelector('.hl.mk');if(!m)return;
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){m.classList.add('on');return}
-  var io=new IntersectionObserver(function(e){
-    if(!e[0].isIntersecting)return;io.disconnect();
-    setTimeout(function(){m.classList.add('on')},250);
+  var list=document.querySelectorAll('.hl.mk');if(!list.length)return;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){list.forEach(function(m){m.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      setTimeout(function(){e.target.classList.add('on')},250);
+    });
   },{threshold:1,rootMargin:'0px 0px -15% 0px'});
-  io.observe(m);
+  list.forEach(function(m){io.observe(m)});
 })();
 
 /* surish ishorasi: qator surilguncha turadi */
