@@ -799,6 +799,23 @@ body.has-fdl footer{padding-bottom:170px}
 .out p{margin:0;color:#4a4f59;font-size:15.5px;line-height:1.65;background:#f8f2e4;border-left:4px solid #c9992f;border-radius:4px 12px 12px 4px;padding:14px 16px}
 .out p b{color:#111214}
 @media(max-width:700px){.outs{grid-template-columns:1fr;gap:12px}.out{padding:20px}.out h3{font-size:21px}}
+.tix{max-width:900px;margin:30px auto 34px;display:grid;gap:22px;color:#14161a}
+.tk{display:flex;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);text-align:left}
+.tk-main{flex:1;min-width:0}
+.tk-head{padding:12px 28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:#fff;background:#8a8f98}
+.tk-new .tk-head{background:#a8781c}
+.tk-body{padding:20px 28px 24px}
+.tk-body h3{margin:0;font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(20px,3.2vw,30px);line-height:1.25;color:#14161a}
+.tk-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.tk-rows span{display:block;font-size:12.5px;text-transform:uppercase;color:#8a8f98;letter-spacing:.04em}
+.tk-rows b{display:block;margin-top:5px;font-size:17px;line-height:1.3;color:#14161a}
+.tk-price{width:270px;flex:none;border-left:3px dashed #c9ccd2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:2px;color:#555}
+.tk-new .tk-price{background:#fffaf0;color:#14161a}
+.tk-price span{font-size:13px;text-transform:uppercase}
+.tk-sum{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,44px);line-height:1.1;color:#c0433b}
+.tk-new .tk-sum{color:#a8781c}
+.tk-btn{margin-top:14px;display:inline-block;padding:13px 26px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;color:#141414;background:linear-gradient(180deg,#f7d684,#e0a332)}
+@media(max-width:700px){.tk{flex-direction:column}.tk-price{width:auto;border-left:0;border-top:3px dashed #c9ccd2}.tk-head,.tk-body{padding-left:20px;padding-right:20px}.tk-rows{grid-template-columns:1fr 1fr;gap:14px}.tk-rows div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1128,14 +1145,64 @@ body.has-fdl footer{padding-bottom:170px}
     <div class="dark why">
       <h2 class="big-h" style="margin-bottom:26px">Nega bunday <span class="grad">chegirma qilayotganimni</span> bilasizmi?</h2>
       <div style="max-width:720px;margin:0 auto">
-        <p>Sababi oddiy...</p>
-        <p>Asoratlarsiz FESS qilish murakkab emasligiga, uni <b>HAR BIR</b> LOR shifokor o'rgana olishiga sizni qanday ishontiraman?</p>
-        <p><em>Buni eng oson yo'li:</em></p>
-        <p>Qo'lingizga <b>bosqichma-bosqich yo'l xaritasini</b> berish.</p>
-        <p>Toki har bir bo'shliqni men qanday ko'rishimni va operatsiyani qanday rejalashtirishimni o'z ko'zingiz bilan ko'rasiz: avval nazariya, keyin darhol Radiant dasturida bemor MSKT si.</p>
-        <p>Va <span class="hl mk">real natija olasiz.</span></p>
-        <p>E'tibor bering: maqsadim bu usul ishlashiga sizni "ishontirish" emas.</p>
-        <p>Maqsadim buni amalda ko'rsatib berish.</p>
+        <p>Sababi oddiy.</p>
+        <p>Bundan 8 yil oldin bu sohaga yangi kirgan edim.</p>
+        <p>Vaqt o'tishi bilan FESS bo'yicha nazariy bilimlarim oshdi. Ko'p narsani bilardim, lekin ularni amalda qanday qo'llashni hali yaxshi bilmasdim.</p>
+        <p><b>Nazariyani bilish boshqa, uni operatsiya vaqtida to'g'ri qo'llay olish esa butunlay boshqa narsa ekanini</b> o'shanda tushundim.</p>
+        <p>Amaliyotni yaxshiroq o'rganish uchun chet elga borishimga to'g'ri keldi. Bu esa <b>kamida $2 000 xarajat</b> degani.</p>
+        <p>Buning ustiga, bir marta borish bilan hammasini o'rganib bo'lmasdi. <b>Darslarning yozib olingan varianti berilmasdi.</b> Faqat eshitganlaringizni daftarga yozib olishingiz yoki eslab qolishingiz kerak edi.</p>
+        <p>O'rganganlaringizni qayta takrorlash uchun yana chet elga borish va yana pul sarflashga to'g'ri kelardi.</p>
+        <p>Shu sababli 8 yil davomida chet el davlatlarida turli bilimlarni egalladim. <b>100+ dan ortiq FESS operatsiyalari</b> orqali tajriba to'pladim.</p>
+        <p>Bugungi kungacha <b>300+ dan ziyod LOR shifokorlariga</b> shu tajribamni bo'lishdim va shu asosida o'rganganlarimning barchasini siz uchun bitta dasturga jamladim.</p>
+        <p>Maqsadim shunchaki sizga kurs sotish emas.</p>
+        <p>Maqsadim, <span class="hl mk">8 yil davomida bosib o'tgan yo'limni 45 kun ichida bosib o'tishingizga yordam berish.</span></p>
+        <p>Buning uchun sizga bosqichma-bosqich tayyor yo'l xaritasini beraman.</p>
+        <p>Sizdan esa kuniga atigi <b>30 daqiqa</b> vaqt ajratib, o'rganganlaringizni takrorlash va amaliyotda qo'llash talab etiladi.</p>
+        <p>Agar gaplarimni shu joygacha o'qib kelgan bo'lsangiz, sizda:</p>
+        <p class="end">IKKITA YO'L BOR</p>
+      </div>
+
+      <div class="tix" id="tanlov">
+        <div class="tk tk-old">
+          <div class="tk-main">
+            <div class="tk-head">1-chipta &middot; Safar</div>
+            <div class="tk-body">
+              <h3>Toshkent &#9992; Chet el &#9992; Toshkent</h3>
+              <div class="tk-rows">
+                <div><span>Ish</span><b>To'xtaydi</b></div>
+                <div><span>Darslar</span><b>Bir marta</b></div>
+                <div><span>Qaytgach</span><b>Qayta ko'rib bo'lmaydi</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="tk-price">
+            <span>Narxi</span>
+            <div class="tk-sum">$2000+</div>
+            <em>&asymp; 24 mln so'm</em>
+          </div>
+        </div>
+        <div class="tk tk-new">
+          <div class="tk-main">
+            <div class="tk-head">2-chipta &middot; Xavfsiz FESS</div>
+            <div class="tk-body">
+              <h3>Uyingiz &#10140; Operatsiya xonasi</h3>
+              <div class="tk-rows">
+                <div><span>Ish</span><b>Davom etadi</b></div>
+                <div><span>Darslar</span><b>Umrbod</b></div>
+                <div><span>Kafolat</span><b>14 kun</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="tk-price">
+            <span>Narxi</span>
+            <div class="tk-sum">4 997 000</div>
+            <em>so'm</em>
+            <a class="tk-btn" href="#tarif" data-trk="Chiptani olish (ikki chipta)" data-trk-type="cta">Chiptani olish</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:720px;margin:0 auto">
         <p class="end">Agar hali ham ikkilanayotgan bo'lsangiz, quyida yana bir marta dasturimda o'qigan boshqa hamkasblarimizning fikrlarini qoldiraman.</p>
         <p class="end">O'zingiz ko'rib chiqib, qaror qiling 👇</p>
       </div>

@@ -32,6 +32,7 @@ export const SECTIONS = [
   ['bonus', 'Bonus: mini kurs'],
   ['narx', 'Chegirma narxi'],
   ['kafolat', 'Pulni qaytarish kafolati'],
+  ['tanlov', "Ikki yo'l (taqqoslash)"],
   ['nega', 'Nega chegirma'],
   ['natijalar', 'Haqiqiy natijalar (YouTube)'],
   ['tarif', 'Tariflar'],
