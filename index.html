@@ -816,10 +816,13 @@ body.has-fdl footer{padding-bottom:170px}
 .tk-sum{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,44px);line-height:1.1;color:#c0433b}
 .tk-new .tk-sum{color:#a8781c}
 .tk-btn{margin-top:14px;display:inline-block;padding:13px 26px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;color:#141414;background:linear-gradient(180deg,#f7d684,#e0a332)}
-@media(max-width:700px){.tk{flex-direction:column}.tk-price{width:auto;border-left:0;border-top:3px dashed #c9ccd2}.tk-head,.tk-body{padding-left:20px;padding-right:20px}.tk-rows{grid-template-columns:1fr 1fr;gap:14px}.tk-rows div:last-child{grid-column:1/-1}}
-.tk-note{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #eceae4;font-size:14.5px;line-height:1.5;color:#6a6e76}
+@media(max-width:700px){.tk-note{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:1fr!important}.tk{flex-direction:column}.tk-price{width:auto;border-left:0;border-top:3px dashed #c9ccd2}.tk-head,.tk-body{padding-left:20px;padding-right:20px}.tk-rows{grid-template-columns:1fr 1fr;gap:14px}.tk-rows div:last-child{grid-column:1/-1}}
+.tk-note{list-style:none;margin:16px 0 0;padding:14px 0 0;display:grid;grid-auto-flow:column;grid-template-columns:auto auto;justify-content:start;column-gap:18px;border-top:1px solid #eceae4;font-size:14.5px;line-height:1.5;color:#6a6e76}
 .tk-note li{position:relative;padding-left:20px;margin-top:5px}
 .tk-note li::before{position:absolute;left:0;top:0;font-weight:800}
+.tk-note-x{grid-template-rows:repeat(2,auto)}
+@media(min-width:1000px){.tk-note li{white-space:nowrap}}
+.tk-note-v{grid-template-rows:repeat(3,auto)}
 .tk-note-x li::before{content:"\2715";color:#c4544c}
 .tk-note-v li::before{content:"\2713";color:#14794f}
 </style>
@@ -1184,6 +1187,7 @@ body.has-fdl footer{padding-bottom:170px}
               <ul class="tk-note tk-note-x">
                 <li>O'rganganlaringizni qayta takrorlash qiyin.</li>
                 <li>Yana o'rganish uchun qayta safar qilish kerak.</li>
+                <li>Taxminan $2000 xarajat.</li>
               </ul>
             </div>
           </div>
@@ -1200,13 +1204,15 @@ body.has-fdl footer{padding-bottom:170px}
               <h3>Uyingizdan &#9992; Operatsiya xonangizgacha</h3>
               <div class="tk-rows">
                 <div><span>Ta'lim</span><b>O'zbekistonning istalgan joyidan</b></div>
-                <div><span>Kafolat</span><b>Yoqmasa 14 kun davomida 100% pulni qaytarish</b></div>
+                <div><span>Kafolat</span><b>Yoqmasa 14 kun ichida pulni qaytarish</b></div>
                 <div><span>Kirish</span><b>Umrbod, qayta ko'rish imkoniyati</b></div>
               </div>
               <ul class="tk-note tk-note-v">
-                <li>Kuniga atigi 30 daqiqa.</li>
-                <li>Barcha darslar yozib olingan.</li>
+                <li>Barcha darslar online formatda yozib olingan.</li>
                 <li>Istalgan vaqtda qayta ko'rish mumkin.</li>
+                <li>Tushunmagan narsani so'rab olish imkoniyati.</li>
+                <li>Kuniga atigi 30 daqiqa.</li>
+                <li>Natijaga erishish kafolati.</li>
               </ul>
             </div>
           </div>
